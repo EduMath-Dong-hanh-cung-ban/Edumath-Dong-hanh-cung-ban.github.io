@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toán 9 Cùng Học – Học hòa nhập</title>
+<meta name="claude:search" content="Website học Toán lớp 9 cho học sinh khuyết tật trí tuệ học hòa nhập, có hai mức học, giọng đọc tiếng Việt, bài học theo sách giáo khoa tập 1 và tập 2 và câu hỏi luyện tập. Giống một ứng dụng học tập và ôn bài cho học sinh.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ee;--card:#fff;--card2:#f1e6d3;--ink:#2b2a33;--mut:#6a6672;--m1:#e8710a;--m1b:#fff0df;--m2:#0f8b7f;--m2b:#dff5f1;--ok:#1f9d55;--bad:#c2410c;--line:#e6d9c3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a22;--card:#272430;--card2:#3a3646;--ink:#f4f1fa;--mut:#b6b0c4;--m1:#ffa24d;--m1b:#3a2c1e;--m2:#4fd1c0;--m2b:#173a36;--ok:#4ade80;--bad:#fdba74;--line:#3d3948;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1a22;--card:#272430;--card2:#3a3646;--ink:#f4f1fa;--mut:#b6b0c4;--m1:#ffa24d;--m1b:#3a2c1e;--m2:#4fd1c0;--m2b:#173a36;--ok:#4ade80;--bad:#fdba74;--line:#3d3948;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);font-size:18px}html.big{font-size:23px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.6rem 1rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.brand{font-weight:800;font-size:1.1rem;margin-right:auto;cursor:pointer}
+main{max-width:56rem;margin:0 auto;padding:1rem}
+button,select{font:inherit;color:inherit}
+.btn{min-height:3rem;border:2px solid var(--line);background:var(--card);border-radius:1rem;padding:.5rem 1rem;font-weight:600;cursor:pointer}
+.btn:focus-visible,.opt:focus-visible,.card:focus-visible{outline:4px solid #3b82f6;outline-offset:2px}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.s{min-height:2.4rem;padding:.2rem .7rem;font-size:.85rem}
+h1{font-size:1.8rem;line-height:1.25;margin:.5rem 0}h2{font-size:1.3rem;margin:1rem 0 .4rem}
+.lead{color:var(--mut)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--card);border:3px solid var(--line);border-radius:1.2rem;padding:1.1rem;text-align:left;cursor:pointer;display:block;width:100%}
+.card.m1{border-color:var(--m1);background:var(--m1b)}.card.m2{border-color:var(--m2);background:var(--m2b)}
+.card .big{font-size:2.2rem;line-height:1}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;border-radius:2rem;padding:.1rem .7rem;color:#fff}
+.t1{background:var(--m1);color:#1c1a22}.t2{background:var(--m2);color:#1c1a22}
+.box{background:var(--card);border:2px solid var(--line);border-radius:1.2rem;padding:1rem;margin:.8rem 0}
+.goal{border-left:8px solid var(--m1)}.lv2 .goal{border-left-color:var(--m2)}
+.say{border:0;background:var(--card2);border-radius:2rem;min-height:2.6rem;padding:.2rem 1rem;font-weight:600;cursor:pointer}
+.vis{font-size:2rem;text-align:center;padding:.6rem;overflow-x:auto;display:flex;justify-content:center;align-items:center;gap:.4rem;flex-wrap:wrap}
+.pv span{display:flex;flex-direction:column;align-items:center;border:3px solid var(--m1);border-radius:.8rem;padding:.2rem .9rem;font-weight:800;font-size:2.2rem;line-height:1.2}
+.pv small{font-size:.8rem;font-weight:600;color:var(--mut)}
+.nl{display:flex;min-width:max-content}.nl i{font-style:normal;width:2.6rem;text-align:center;font-size:1.1rem;border-top:4px solid var(--ink);padding-top:.2rem;font-weight:600}
+.pie{width:9rem;height:9rem;border-radius:50%;border:3px solid var(--ink)}
+.rc{border:4px solid var(--m2);background:var(--m2b);font-size:.9rem;display:flex;align-items:center;justify-content:center;font-weight:600}
+.ln{height:.7rem;background:var(--m1);border-radius:1rem}
+.opts{display:grid;gap:.7rem;margin:.8rem 0}
+.opt{min-height:3.6rem;font-size:1.2rem;font-weight:600;text-align:left;border:3px solid var(--line);background:var(--card);border-radius:1rem;padding:.6rem 1rem;cursor:pointer}
+.opt:disabled{opacity:.5}.opt.ok{border-color:var(--ok);background:var(--m2b);opacity:1;text-decoration:none}
+.fb{min-height:3rem;font-weight:600;margin:.4rem 0}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.bar{height:.8rem;background:var(--card2);border-radius:1rem;overflow:hidden}.bar b{display:block;height:100%;background:var(--m1)}
+.lv2 .bar b{background:var(--m2)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+details{margin:1rem 0}
+.sn{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.7rem .9rem;margin:.55rem 0;font-size:1.2rem;line-height:1.55}
+.sn b{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--m2);color:var(--bg);display:grid;place-items:center;font-size:1rem}
+.sn.eg{border-color:var(--m2);background:var(--m2b)}
+summary{cursor:pointer;font-weight:600;min-height:2.6rem}summary{cursor:pointer;font-weight:800;min-height:2.6rem}
+#tt{position:fixed;left:1rem;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.8rem 1rem;border-radius:1rem;display:none;z-index:20}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:1.5rem 1rem}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+#calc[hidden]{display:none}#calc{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:min(18rem,calc(100% - 2rem));background:var(--card);border:3px solid var(--ink);border-radius:1.2rem;padding:.7rem;z-index:15;box-shadow:0 6px 24px rgba(0,0,0,.25)}#cd{background:var(--card2);border-radius:.8rem;padding:.5rem .8rem;text-align:right;font-size:1.8rem;font-weight:800;min-height:3.2rem;overflow-x:auto;margin-bottom:.5rem}#ck{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}#ck button{min-height:3rem;font-size:1.3rem;font-weight:700;border:2px solid var(--line);background:var(--card);border-radius:.8rem;cursor:pointer}#ck button:focus-visible{outline:4px solid #3b82f6}</style>
+</head>
+<body>
+<header>
+<span class="brand" id="hm" role="button" tabindex="0">🧮 Toán 9 Cùng Học</span>
+<button class="btn s" id="fz" aria-label="Chữ to hoặc nhỏ">🔠 Chữ to</button>
+<button class="btn s" id="th" aria-label="Sáng hoặc tối">🌓 Sáng/Tối</button>
+<button class="btn s" id="cb" aria-label="Máy tính">🧮 Máy tính</button>
+<label class="row" style="font-size:.85rem">🔊 <select id="rt" class="btn s"><option value=".6">Đọc chậm</option><option value=".85" selected>Đọc vừa</option><option value="1.05">Đọc nhanh</option></select></label>
+<label class="row" style="font-size:.85rem"><input type="checkbox" id="au" style="width:1.3rem;height:1.3rem"> Tự đọc câu hỏi</label>
+</header>
+<main id="app"></main>
+<div id="tt" role="status"></div>
+<footer>Nội dung bám sát mục lục và cách trình bày của SGK Toán 9 (tập 1 và tập 2). Bản học liệu hỗ trợ học hòa nhập, giáo viên nên điều chỉnh theo từng em.</footer>
+<script>
+const Qz=(q,c,w,h)=>{const o=[c,...w].sort(()=>Math.random()-.5);return[q,o,o.indexOf(c),h]},Y=(q,b,h)=>Qz(q,b?'Có':'Không',[b?'Không':'Có'],h),A=(n,e,r,g,a,x,v,q)=>({n,e,r,g,a,x,v,q});
+const P1=[
+A('Phương trình bậc nhất hai ẩn','✏️','Tập 1 · Chương I · Bài 1 · tr.5','Biết cặp số nào là nghiệm của phương trình bậc nhất hai ẩn.','Phương trình bậc nhất hai ẩn có dạng ax + by = c, ví dụ x + y = 5. Một cặp số (x; y) thỏa mãn phương trình gọi là nghiệm. Ví dụ (2; 3) là nghiệm của x + y = 5 vì 2 + 3 = 5.','Hệ hai phương trình bậc nhất hai ẩn gồm hai phương trình, ví dụ x + y = 5 và x − y = 1. Nghiệm của hệ là cặp số thỏa mãn cả hai phương trình. Cặp (3; 2) là nghiệm của hệ này.','x + y = 5',[
+Y('Cặp (2; 3) có là nghiệm của x + y = 5 không?',true,'2 + 3 = 5.'),
+Y('Cặp (1; 1) có là nghiệm của x + y = 5 không?',false,'1 + 1 = 2, không bằng 5.'),
+Qz('Cặp nào là nghiệm của x + y = 7?','(3; 4)',['(2; 4)','(1; 5)'],'Hai số cộng lại phải bằng 7.'),
+Qz('Phương trình nào là phương trình bậc nhất hai ẩn?','x + 2y = 6',['x² = 4','5 + 3 = 8'],'Có hai ẩn x và y, mỗi ẩn bậc nhất.'),
+Y('Cặp (3; 2) có là nghiệm của hệ x + y = 5 và x − y = 1 không?',true,'3 + 2 = 5 và 3 − 2 = 1.'),
+Y('Cặp (4; 1) có là nghiệm của x − y = 3 không?',true,'4 − 1 = 3.')]),
+A('Giải hệ hai phương trình bậc nhất hai ẩn','🧩','Tập 1 · Chương I · Bài 2 · tr.11','Giải hệ hai phương trình bằng cách cộng hai phương trình.','Để giải hệ, ta làm mất một ẩn. Cách cộng: cộng hai phương trình vế với vế. Ví dụ x + y = 5 và x − y = 1: cộng lại được 2x = 6 nên x = 3, rồi y = 2.','Cách thế: rút một ẩn từ phương trình này rồi thay vào phương trình kia. Ví dụ y = 5 − x, thay vào x − y = 1 được x − (5 − x) = 1 nên x = 3. Luôn thử lại nghiệm vào cả hai phương trình.','2x = 6 → x = 3',[
+Qz('Hệ x + y = 5 và x − y = 1. Cộng hai phương trình được:','2x = 6',['2x = 4','2y = 6'],'x + x = 2x và 5 + 1 = 6.'),
+Qz('Từ 2x = 6 suy ra x bằng:','3',['2','12'],'Chia 6 cho 2.'),
+Qz('Hệ x + y = 5 và x − y = 1 có nghiệm (x; y) là:','(3; 2)',['(2; 3)','(4; 1)'],'x = 3 rồi y = 5 − 3.'),
+Qz('Hệ x + y = 7 và x − y = 3. Nghiệm là:','(5; 2)',['(4; 3)','(3; 4)'],'Cộng hai phương trình: 2x = 10.'),
+Qz('Giải xong hệ, em nên làm gì?','Thử lại vào cả hai phương trình',['Không cần kiểm tra','Chỉ thử một phương trình'],'Nghiệm phải đúng với cả hai phương trình.'),
+Qz('Hệ x + y = 9 và x − y = 1. Giá trị x là:','5',['4','8'],'Cộng hai phương trình: 2x = 10.')]),
+A('Giải bài toán bằng cách lập hệ phương trình','📝','Tập 1 · Chương I · Bài 3 · tr.21','Lập hệ phương trình từ bài toán đơn giản.','Gọi hai số chưa biết là x và y. Viết hai phương trình từ đề bài, giải hệ rồi trả lời. Ví dụ tổng hai số là 10 và hiệu là 2 thì x + y = 10 và x − y = 2.','Cộng hai phương trình: 2x = 12 nên x = 6 và y = 4. Bài toán thực tế: mua 2 bút và 1 vở hết 11 nghìn, mua 1 bút và 1 vở hết 8 nghìn. Giá một bút là 11 − 8 = 3 nghìn, giá một vở là 5 nghìn.','x + y = 10, x − y = 2',[
+Qz('Tổng hai số là 10, hiệu là 2. Số lớn là:','6',['4','8'],'Lấy (10 + 2) chia 2.'),
+Qz('Tổng hai số là 10, hiệu là 2. Số bé là:','4',['6','2'],'Lấy 10 trừ số lớn 6.'),
+Qz('Gọi giá bút là x, giá vở là y. Mua 1 bút và 1 vở hết 8 nghìn thì viết là:','x + y = 8',['x − y = 8','x × y = 8'],'Cộng giá hai món.'),
+Qz('Hai số có tổng 12 và hiệu 4. Số lớn là:','8',['6','4'],'Lấy (12 + 4) chia 2.'),
+Qz('Tổng số gà và vịt là 10, gà nhiều hơn vịt 2 con. Có bao nhiêu con gà?','6',['4','8'],'Giống bài tổng 10, hiệu 2.'),
+Qz('Sau khi giải hệ, bước cuối cùng là gì?','Trả lời bài toán',['Bỏ không làm gì','Vẽ hình'],'Nêu kết quả kèm đơn vị.')]),
+A('Phương trình quy về phương trình bậc nhất một ẩn','⚖️','Tập 1 · Chương II · Bài 4 · tr.26','Giải phương trình bậc nhất một ẩn.','Phương trình bậc nhất một ẩn có dạng ax + b = 0, ví dụ 2x − 6 = 0. Giải: chuyển vế và đổi dấu được 2x = 6, rồi x = 3.','Phương trình tích: nếu A × B = 0 thì A = 0 hoặc B = 0. Ví dụ (x − 2)(x + 3) = 0 thì x = 2 hoặc x = −3. Phương trình có ẩn ở mẫu cần điều kiện mẫu khác 0.','2x − 6 = 0 → x = 3',[
+Qz('2x − 6 = 0. Chuyển vế được:','2x = 6',['2x = −6','x = 6'],'Chuyển −6 sang vế phải thành +6.'),
+Qz('2x = 6 thì x bằng:','3',['12','4'],'Chia 6 cho 2.'),
+Qz('Nghiệm của x + 5 = 9 là:','4',['14','5'],'Lấy 9 trừ 5.'),
+Qz('Nghiệm của 3x = 12 là:','4',['9','36'],'Chia 12 cho 3.'),
+Qz('(x − 2)(x + 3) = 0. Một nghiệm là:','2',['3','5'],'Cho x − 2 = 0.'),
+Qz('Phương trình có ẩn ở mẫu cần điều kiện gì?','Mẫu khác 0',['Mẫu bằng 0','Mẫu lớn hơn 10'],'Không được chia cho 0.')]),
+A('Bất đẳng thức và tính chất','🔀','Tập 1 · Chương II · Bài 5 · tr.31','So sánh số và biết tính chất của bất đẳng thức.','Bất đẳng thức so sánh hai số, ví dụ 3 < 5 hoặc 7 > 2. Cộng cùng một số vào hai vế thì dấu không đổi: 3 < 5 nên 3 + 2 < 5 + 2.','Nhân hai vế với số dương thì dấu không đổi: 3 < 5 nên 3 × 2 < 5 × 2. Nhân hai vế với số âm thì đổi chiều dấu: 3 < 5 nên 3 × (−2) > 5 × (−2).','3 < 5',[
+Qz('So sánh: 3 … 5','<',['>','='],'3 bé hơn 5.'),
+Qz('Biết 3 < 5. So sánh 3 + 2 … 5 + 2','<',['>','='],'Cộng cùng một số, dấu không đổi.'),
+Qz('So sánh: 7 … 2','>',['<','='],'7 lớn hơn 2.'),
+Qz('Biết 3 < 5. So sánh 3 × 2 … 5 × 2','<',['>','='],'Nhân với số dương, dấu không đổi.'),
+Qz('Biết 3 < 5. So sánh 3 × (−2) … 5 × (−2)','>',['<','='],'Nhân với số âm thì đổi chiều dấu.'),
+Qz('Nhân hai vế với số âm thì dấu bất đẳng thức:','Đổi chiều',['Giữ nguyên','Biến mất'],'Ví dụ 3 < 5 thành −6 > −10.')]),
+A('Bất phương trình bậc nhất một ẩn','📈','Tập 1 · Chương II · Bài 6 · tr.38','Giải bất phương trình bậc nhất một ẩn đơn giản.','Bất phương trình bậc nhất một ẩn, ví dụ x + 2 > 5. Nghiệm là các giá trị của x làm bất phương trình đúng. Giải: chuyển vế được x > 3.','Khi nhân hoặc chia hai vế với số âm phải đổi chiều: −2x > 6 thì x < −3. Có thể biểu diễn nghiệm trên trục số.','x + 2 > 5 → x > 3',[
+Qz('x + 2 > 5 thì x lớn hơn số nào?','3',['7','5'],'Lấy 5 trừ 2.'),
+Y('x = 4 có là nghiệm của x + 2 > 5 không?',true,'4 + 2 = 6, lớn hơn 5.'),
+Y('x = 2 có là nghiệm của x + 2 > 5 không?',false,'2 + 2 = 4, không lớn hơn 5.'),
+Qz('Giải x − 1 < 4. Kết quả là:','x < 5',['x < 3','x > 5'],'Cộng 1 vào hai vế.'),
+Qz('Giải −2x > 6. Kết quả là:','x < −3',['x > −3','x > 3'],'Chia cho số âm phải đổi chiều dấu.'),
+Qz('Chia hai vế cho số âm thì dấu bất phương trình:','Đổi chiều',['Giữ nguyên','Bằng nhau'],'Giống nhân với số âm.')]),
+A('Căn bậc hai và căn thức bậc hai','√','Tập 1 · Chương III · Bài 7 · tr.44','Tính căn bậc hai của các số chính phương.','Căn bậc hai của số a không âm là số x sao cho x² = a. Ví dụ căn bậc hai của 9 là 3 và −3. Kí hiệu √9 = 3 (căn bậc hai số học).','√(a²) = |a|. Căn thức √A chỉ có nghĩa khi A ≥ 0. Ví dụ √(x − 2) có nghĩa khi x ≥ 2.','√9 = 3',[
+Qz('√9 bằng:','3',['9','81'],'3 × 3 = 9.'),
+Qz('√16 bằng:','4',['8','256'],'4 × 4 = 16.'),
+Qz('Căn bậc hai số học của 25 là:','5',['−5','625'],'5 × 5 = 25.'),
+Qz('Số nào là căn bậc hai số học của 49?','7',['14','98'],'7 × 7 = 49.'),
+Qz('√(x − 2) có nghĩa khi:','x ≥ 2',['x ≤ 2','x < 2'],'Biểu thức dưới dấu căn không âm.'),
+Qz('√4 + √9 bằng:','5',['13','6'],'2 + 3.')]),
+A('Khai căn bậc hai với phép nhân và phép chia','✖️','Tập 1 · Chương III · Bài 8 · tr.49','Dùng tính chất căn của tích và thương để tính nhanh.','√(a × b) = √a × √b. Ví dụ √(4 × 9) = √4 × √9 = 2 × 3 = 6. Với phép chia: căn của thương bằng thương hai căn.','Ví dụ √(36 : 4) = 6 : 2 = 3. Dùng để tính nhanh căn của số lớn: √(100 × 25) = 10 × 5 = 50.','√(4 × 9) = 2 × 3',[
+Qz('√(4 × 9) bằng:','6',['13','36'],'√4 × √9 = 2 × 3.'),
+Qz('√4 × √9 bằng:','6',['13','36'],'2 × 3.'),
+Qz('√(25 × 4) bằng:','10',['29','100'],'5 × 2.'),
+Qz('√36 : √4 bằng:','3',['9','32'],'6 : 2.'),
+Qz('√(100 × 25) bằng:','50',['125','250'],'10 × 5.'),
+Qz('√(81 : 9) bằng:','3',['9','72'],'√81 : √9 = 9 : 3.')]),
+A('Biến đổi đơn giản biểu thức chứa căn thức bậc hai','🔧','Tập 1 · Chương III · Bài 9 · tr.54','Đưa thừa số ra ngoài dấu căn và cộng trừ các căn giống nhau.','Đưa thừa số ra ngoài dấu căn: √12 = √(4 × 3) = 2√3. Cộng, trừ các căn giống nhau: 2√3 + 3√3 = 5√3.','Trục căn thức ở mẫu: 1/√2 = √2/2. Có thể dùng máy tính cầm tay để kiểm tra kết quả gần đúng. √2 ≈ 1,41.','√12 = 2√3',[
+Qz('√12 bằng:','2√3',['3√2','4√3'],'√12 = √(4 × 3).'),
+Qz('2√3 + 3√3 bằng:','5√3',['6√3','5√6'],'2 + 3 = 5, giữ nguyên √3.'),
+Qz('√8 bằng:','2√2',['4√2','8√2'],'√8 = √(4 × 2).'),
+Qz('5√2 − 2√2 bằng:','3√2',['7√2','3'],'5 − 2 = 3, giữ nguyên √2.'),
+Qz('√2 xấp xỉ bằng:','1,41',['2,41','0,41'],'Dùng máy tính cầm tay.'),
+Qz('1/√2 bằng:','√2/2',['2√2','1/2'],'Nhân tử và mẫu với √2.')]),
+A('Căn bậc ba và căn thức bậc ba','🧊','Tập 1 · Chương III · Bài 10 · tr.60','Tính căn bậc ba của các số lập phương.','Căn bậc ba của a là số x sao cho x³ = a. Ví dụ ∛8 = 2 vì 2 × 2 × 2 = 8. Số âm cũng có căn bậc ba: ∛(−8) = −2.','Mọi số đều có đúng một căn bậc ba. ∛(a × b) = ∛a × ∛b. Ví dụ ∛(8 × 27) = 2 × 3 = 6.','∛8 = 2',[
+Qz('∛8 bằng:','2',['4','8'],'2 × 2 × 2 = 8.'),
+Qz('∛27 bằng:','3',['9','27'],'3 × 3 × 3 = 27.'),
+Qz('∛(−8) bằng:','−2',['2','−4'],'(−2) × (−2) × (−2) = −8.'),
+Qz('∛64 bằng:','4',['8','16'],'4 × 4 × 4 = 64.'),
+Y('Số âm có căn bậc ba không?',true,'Ví dụ ∛(−8) = −2.'),
+Qz('∛(8 × 27) bằng:','6',['35','216'],'∛8 × ∛27 = 2 × 3.')]),
+A('Tỉ số lượng giác của góc nhọn','📐','Tập 1 · Chương IV · Bài 11 · tr.66','Nhớ sin, côsin, tang, côtang của góc nhọn.','Trong tam giác vuông, với góc nhọn α: sin α bằng cạnh đối chia cạnh huyền. cos α (côsin) bằng cạnh kề chia cạnh huyền. tan α (tang) bằng cạnh đối chia cạnh kề. cot α (côtang) bằng cạnh kề chia cạnh đối.','Giá trị đặc biệt: sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2, tan 45° = 1. Hai góc phụ nhau (cộng bằng 90°) thì sin góc này bằng cos góc kia. Có thể dùng máy tính cầm tay để tính sin, cos, tan.','sin = đối / huyền',[
+Qz('sin α bằng:','cạnh đối chia cạnh huyền',['cạnh kề chia cạnh huyền','cạnh đối chia cạnh kề'],'Sin: đối trên huyền.'),
+Qz('cos α bằng:','cạnh kề chia cạnh huyền',['cạnh đối chia cạnh huyền','cạnh đối chia cạnh kề'],'Côsin: kề trên huyền.'),
+Qz('tan α bằng:','cạnh đối chia cạnh kề',['cạnh kề chia cạnh huyền','cạnh đối chia cạnh huyền'],'Tang: đối trên kề.'),
+Qz('Cạnh dài nhất của tam giác vuông gọi là:','Cạnh huyền',['Cạnh đối','Cạnh kề'],'Cạnh đối diện góc vuông.'),
+Qz('Tam giác vuông 3, 4, 5. sin của góc đối cạnh 3 là:','3/5',['4/5','3/4'],'Đối 3, huyền 5.'),
+Qz('sin 30° bằng:','1/2',['1','√3/2'],'Giá trị đặc biệt: sin 30° = 1/2.')]),
+A('Hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng','🏢','Tập 1 · Chương IV · Bài 12 · tr.74','Tính cạnh tam giác vuông bằng Pytago và tỉ số lượng giác.','Trong tam giác vuông, bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông (định lí Pytago). Có thể tính chiều cao cây hay tòa nhà khi biết góc nhìn và khoảng cách.','Ví dụ đứng cách cây 10 m, nhìn ngọn cây góc 45°. Chiều cao bằng 10 × tan 45° = 10 m. Cạnh góc vuông bằng cạnh huyền nhân sin góc đối, hoặc nhân cô-sin góc kề.','3² + 4² = 5²',[
+Qz('Tam giác vuông có hai cạnh góc vuông 3 và 4. Cạnh huyền bằng:','5',['7','25'],'9 + 16 = 25, căn của 25 là 5.'),
+Qz('Hai cạnh góc vuông 6 và 8. Cạnh huyền bằng:','10',['14','100'],'36 + 64 = 100.'),
+Qz('tan 45° bằng:','1',['0','2'],'Hai cạnh góc vuông bằng nhau.'),
+Qz('Đứng cách cây 10 m, nhìn ngọn cây góc 45°. Cây cao:','10 m',['5 m','20 m'],'10 × tan 45° = 10 × 1.'),
+Qz('Định lí Pytago dùng cho tam giác nào?','Tam giác vuông',['Tam giác đều','Mọi tam giác'],'Phải có một góc vuông.'),
+Qz('Hai cạnh góc vuông 5 và 12. Cạnh huyền bằng:','13',['17','169'],'25 + 144 = 169, căn của 169 là 13.')]),
+A('Mở đầu về đường tròn','⭕','Tập 1 · Chương V · Bài 13 · tr.83','Biết tâm, bán kính, đường kính và vị trí điểm với đường tròn.','Đường tròn tâm O bán kính R gồm các điểm cách O một khoảng R. Đường kính dài gấp đôi bán kính. Dây là đoạn thẳng nối hai điểm trên đường tròn.','Điểm M nằm trong đường tròn nếu OM < R, nằm trên đường tròn nếu OM = R, nằm ngoài nếu OM > R. Đường tròn có tâm đối xứng và vô số trục đối xứng.','p:1,1',[
+Qz('Bán kính 5 cm. Đường kính dài:','10 cm',['5 cm','25 cm'],'Gấp đôi bán kính.'),
+Qz('Đường kính 12 cm. Bán kính là:','6 cm',['24 cm','12 cm'],'Một nửa đường kính.'),
+Qz('Điểm M có OM = R thì M nằm:','Trên đường tròn',['Trong đường tròn','Ngoài đường tròn'],'M cách tâm đúng R.'),
+Qz('R = 5, OM = 3. Điểm M nằm:','Trong đường tròn',['Trên đường tròn','Ngoài đường tròn'],'3 bé hơn 5.'),
+Qz('R = 5, OM = 8. Điểm M nằm:','Ngoài đường tròn',['Trong đường tròn','Trên đường tròn'],'8 lớn hơn 5.'),
+Qz('Tâm đối xứng của đường tròn là:','Tâm O',['Một điểm trên đường tròn','Không có'],'Quay nửa vòng quanh tâm O.')]),
+A('Cung và dây của một đường tròn','🪢','Tập 1 · Chương V · Bài 14 · tr.87','Phân biệt dây, đường kính, cung và số đo cung.','Hai điểm trên đường tròn chia đường tròn thành hai cung. Đường kính là dây dài nhất. Đường kính vuông góc với dây thì đi qua trung điểm của dây.','Hai dây bằng nhau thì cách đều tâm. Dây gần tâm hơn thì dài hơn. Số đo cung bằng số đo góc ở tâm chắn cung đó. Cả đường tròn có số đo 360°.','p:3,4',[
+Qz('Dây dài nhất của đường tròn là:','Đường kính',['Bán kính','Cung'],'Đường kính đi qua tâm.'),
+Qz('Hai điểm trên đường tròn chia đường tròn thành mấy cung?','2',['1','3'],'Cung lớn và cung nhỏ.'),
+Qz('Đường kính vuông góc với dây thì đi qua điểm nào của dây?','Trung điểm của dây',['Đầu mút của dây','Ngoài dây'],'Chia dây thành hai phần bằng nhau.'),
+Qz('Góc ở tâm 90° chắn cung có số đo:','90°',['45°','180°'],'Số đo cung bằng góc ở tâm.'),
+Qz('Dây gần tâm hơn thì dây đó:','Dài hơn',['Ngắn hơn','Bằng nhau'],'Đường kính qua tâm là dây dài nhất.'),
+Qz('Cả đường tròn có số đo cung là:','360°',['180°','90°'],'Một vòng tròn đầy đủ.')]),
+A('Độ dài cung tròn, diện tích hình quạt tròn và hình vành khuyên','🍕','Tập 1 · Chương V · Bài 15 · tr.91','Tính chu vi và diện tích hình tròn với π ≈ 3,14.','Chu vi đường tròn C = 2πR, diện tích hình tròn S = πR². Lấy π ≈ 3,14. Ví dụ R = 10 cm thì C ≈ 62,8 cm.','Độ dài cung n°: l = πRn/180. Diện tích hình quạt tròn n°: πR²n/360. Hình vành khuyên bằng hình tròn lớn trừ hình tròn nhỏ. Nửa hình tròn bán kính 10 cm: S = 3,14 × 100 : 2 = 157 cm².','C = 2πR',[
+Qz('Bán kính 10 cm, π ≈ 3,14. Chu vi đường tròn là:','62,8 cm',['31,4 cm','314 cm'],'2 × 3,14 × 10.'),
+Qz('Bán kính 10 cm, π ≈ 3,14. Diện tích hình tròn là:','314 cm²',['62,8 cm²','31,4 cm²'],'3,14 × 10 × 10.'),
+Qz('Công thức chu vi đường tròn là:','2πR',['πR²','πR'],'Hai nhân pi nhân bán kính.'),
+Qz('Công thức diện tích hình tròn là:','πR²',['2πR','R²'],'Pi nhân bán kính bình phương.'),
+Qz('Nửa đường tròn có số đo cung là:','180°',['90°','360°'],'Một nửa của 360°.'),
+Qz('Nửa hình tròn bán kính 10 cm, π ≈ 3,14. Diện tích là:','157 cm²',['314 cm²','62,8 cm²'],'Lấy 314 chia 2.')]),
+A('Vị trí tương đối của đường thẳng và đường tròn','↔️','Tập 1 · Chương V · Bài 16 · tr.99','So sánh khoảng cách từ tâm với bán kính.','Đường thẳng và đường tròn có thể cắt nhau (2 điểm chung), tiếp xúc (1 điểm chung) hoặc không giao nhau (không có điểm chung). Gọi d là khoảng cách từ tâm O đến đường thẳng.','Nếu d < R: cắt nhau. Nếu d = R: tiếp xúc và đường thẳng gọi là tiếp tuyến. Nếu d > R: không giao nhau. Tiếp tuyến vuông góc với bán kính tại tiếp điểm.','d so với R',[
+Qz('Đường thẳng cắt đường tròn có mấy điểm chung?','2',['1','0'],'Cắt nhau tại hai điểm.'),
+Qz('Đường thẳng tiếp xúc đường tròn có mấy điểm chung?','1',['2','0'],'Chỉ chạm một điểm.'),
+Qz('R = 5, d = 3. Đường thẳng và đường tròn:','Cắt nhau',['Tiếp xúc','Không giao nhau'],'d bé hơn R.'),
+Qz('R = 5, d = 5. Đường thẳng và đường tròn:','Tiếp xúc',['Cắt nhau','Không giao nhau'],'d bằng R.'),
+Qz('R = 5, d = 8. Đường thẳng và đường tròn:','Không giao nhau',['Cắt nhau','Tiếp xúc'],'d lớn hơn R.'),
+Qz('Tiếp tuyến vuông góc với đường nào tại tiếp điểm?','Bán kính',['Dây','Cung'],'Bán kính đi qua tiếp điểm.')]),
+A('Vị trí tương đối của hai đường tròn','⭕⭕','Tập 1 · Chương V · Bài 17 · tr.104','So sánh khoảng cách hai tâm với bán kính.','Hai đường tròn có thể cắt nhau (2 điểm chung), tiếp xúc (1 điểm chung) hoặc không giao nhau. Gọi d là khoảng cách giữa hai tâm.','Với R > r: cắt nhau khi R − r < d < R + r. Tiếp xúc ngoài khi d = R + r. Tiếp xúc trong khi d = R − r. Không giao nhau khi d > R + r hoặc d < R − r.','d = R + r',[
+Qz('Hai đường tròn cắt nhau có mấy điểm chung?','2',['1','0'],'Cắt nhau tại hai điểm.'),
+Qz('Hai đường tròn tiếp xúc có mấy điểm chung?','1',['2','0'],'Chỉ chạm một điểm.'),
+Qz('R = 5, r = 3, d = 8. Hai đường tròn:','Tiếp xúc ngoài',['Cắt nhau','Không giao nhau'],'d = R + r = 8.'),
+Qz('R = 5, r = 3, d = 2. Hai đường tròn:','Tiếp xúc trong',['Cắt nhau','Không giao nhau'],'d = R − r = 2.'),
+Qz('R = 5, r = 3, d = 4. Hai đường tròn:','Cắt nhau',['Tiếp xúc ngoài','Không giao nhau'],'4 nằm giữa 2 và 8.'),
+Qz('R = 5, r = 3, d = 10. Hai đường tròn:','Không giao nhau',['Cắt nhau','Tiếp xúc trong'],'10 lớn hơn 8.')]),
+A('Pha chế dung dịch theo nồng độ yêu cầu','🧪','Tập 1 · Hoạt động thực hành · tr.114','Tính nồng độ phần trăm của dung dịch.','Nồng độ phần trăm cho biết khối lượng chất tan trong 100 phần dung dịch. Ví dụ hòa 20 g muối vào 80 g nước: dung dịch nặng 100 g, nồng độ 20%.','Nồng độ phần trăm bằng khối lượng chất tan chia khối lượng dung dịch rồi nhân 100. Muốn có 200 g dung dịch nồng độ 10% cần 200 × 10 : 100 = 20 g chất tan.','20 g + 80 g = 100 g',[
+Qz('Hòa 20 g muối vào 80 g nước. Dung dịch nặng:','100 g',['60 g','80 g'],'Cộng khối lượng muối và nước.'),
+Qz('Hòa 20 g muối vào 80 g nước. Nồng độ là:','20%',['80%','100%'],'20 trên 100.'),
+Qz('Dung dịch 200 g, nồng độ 10%. Khối lượng chất tan là:','20 g',['10 g','100 g'],'200 × 10 : 100.'),
+Qz('Hòa 10 g đường vào 90 g nước. Nồng độ là:','10%',['90%','9%'],'10 trên 100.'),
+Qz('Dung dịch 50 g chứa 5 g chất tan. Nồng độ là:','10%',['5%','50%'],'5 chia 50.'),
+Qz('Khi pha chế, em đo khối lượng bằng dụng cụ nào?','Cân',['Thước đo góc','Compa'],'Cân dùng đo khối lượng.')]),
+A('Tính chiều cao và xác định khoảng cách','🌳','Tập 1 · Hoạt động thực hành · tr.116','Dùng tỉ số lượng giác để tính chiều cao cây.','Dùng tỉ số lượng giác và định lí Pytago để tính chiều cao cây, tòa nhà hay khoảng cách khó đo. Cần biết một góc nhìn và một độ dài.','Ví dụ cột cờ có bóng dài 6 m, tia nắng tạo góc 45° với mặt đất: cột cao 6 × tan 45° = 6 m. Khoảng cách qua sông có thể tính từ một cạnh và hai góc đã đo.','chiều cao = bóng × tan',[
+Qz('Bóng cột cờ dài 6 m, góc nắng 45°. Cột cao:','6 m',['3 m','12 m'],'tan 45° = 1.'),
+Qz('tan 45° bằng:','1',['0','2'],'Hai cạnh góc vuông bằng nhau.'),
+Qz('Hai cạnh góc vuông 3 m và 4 m. Cạnh huyền là:','5 m',['7 m','12 m'],'Dùng Pytago.'),
+Qz('Dụng cụ đo góc nhìn lên ngọn cây là:','Giác kế',['Cân','Nhiệt kế'],'Giác kế đo góc.'),
+Qz('Muốn tính chiều cao cây, em cần biết:','Một góc và một khoảng cách',['Màu của lá','Tuổi của cây'],'Dùng tỉ số lượng giác.'),
+Qz('Thước dây dùng để đo:','Khoảng cách',['Khối lượng','Nhiệt độ'],'Đo độ dài.')])
+];
+const P2=[
+A('Hàm số y = ax²','🌈','Tập 2 · Chương VI · Bài 18 · tr.4','Tính giá trị của hàm số y = ax² và nhận biết parabol.','Hàm số y = ax² (a khác 0), ví dụ y = 2x². Với mỗi giá trị của x ta tính được một giá trị của y. Ví dụ x = 3 thì y = 2 × 9 = 18.','Đồ thị là một đường cong gọi là parabol, có đỉnh O(0; 0) và đối xứng qua trục Oy. Nếu a > 0 thì parabol mở lên trên, nếu a < 0 thì mở xuống dưới.','y = x²',[
+Qz('y = 2x². Khi x = 3 thì y bằng:','18',['12','36'],'3² = 9 rồi nhân 2.'),
+Qz('y = x². Khi x = 4 thì y bằng:','16',['8','4'],'4 × 4.'),
+Qz('y = x². Khi x = −2 thì y bằng:','4',['−4','−2'],'(−2) × (−2) = 4.'),
+Qz('Đồ thị của y = ax² có tên là:','Parabol',['Đường thẳng','Hình tròn'],'Đường cong có đỉnh O.'),
+Qz('Đỉnh của parabol y = ax² là điểm:','O(0; 0)',['A(1; 1)','B(0; 1)'],'Gốc tọa độ.'),
+Qz('Khi a > 0, parabol y = ax² mở:','Lên trên',['Xuống dưới','Sang phải'],'Giống hình chiếc cốc.')]),
+A('Phương trình bậc hai một ẩn','🔢','Tập 2 · Chương VI · Bài 19 · tr.10','Giải phương trình bậc hai đơn giản.','Phương trình bậc hai có dạng ax² + bx + c = 0 (a khác 0), ví dụ x² − 4 = 0. Giải: x² = 4 nên x = 2 hoặc x = −2.','Công thức nghiệm: Δ = b² − 4ac. Nếu Δ > 0 có hai nghiệm phân biệt, Δ = 0 có nghiệm kép, Δ < 0 vô nghiệm. Ví dụ x² − 5x + 6 = 0 có Δ = 25 − 24 = 1 nên x = 3 hoặc x = 2.','x² − 4 = 0',[
+Qz('x² = 9 có nghiệm:','3 và −3',['Chỉ 3','9'],'Hai số có bình phương bằng 9.'),
+Qz('x² − 4 = 0 có nghiệm:','2 và −2',['Chỉ 2','4'],'x² = 4.'),
+Qz('Phương trình nào là phương trình bậc hai?','x² − 3x + 2 = 0',['x − 3 = 0','2x + 1 = 5'],'Có x bình phương.'),
+Qz('x² − 5x + 6 = 0 có Δ bằng:','1',['49','11'],'25 − 24.'),
+Qz('Khi Δ < 0 thì phương trình:','Vô nghiệm',['Có hai nghiệm','Có nghiệm kép'],'Không có số thực nào thỏa mãn.'),
+Qz('x² − 5x + 6 = 0 có nghiệm:','2 và 3',['1 và 6','−2 và −3'],'2 + 3 = 5 và 2 × 3 = 6.')]),
+A('Định lí Viète và ứng dụng','🧠','Tập 2 · Chương VI · Bài 20 · tr.21','Dùng tổng và tích hai nghiệm để tìm nghiệm.','Phương trình x² − Sx + P = 0 có hai nghiệm x1 và x2 thì tổng hai nghiệm bằng S, tích hai nghiệm bằng P. Ví dụ x² − 5x + 6 = 0: tổng là 5, tích là 6, hai nghiệm là 2 và 3.','Với ax² + bx + c = 0, tổng hai nghiệm là −b chia a, tích là c chia a. Nếu a + b + c = 0 thì một nghiệm là 1. Ví dụ x² − 3x + 2 = 0 có 1 − 3 + 2 = 0 nên nghiệm là 1 và 2.','tổng S, tích P',[
+Qz('x² − 5x + 6 = 0. Tổng hai nghiệm là:','5',['6','−5'],'Số đứng trước x, đổi dấu.'),
+Qz('x² − 5x + 6 = 0. Tích hai nghiệm là:','6',['5','−6'],'Số hạng tự do.'),
+Qz('Hai số có tổng 7 và tích 12. Hai số là:','3 và 4',['2 và 5','1 và 6'],'3 + 4 = 7 và 3 × 4 = 12.'),
+Qz('x² − 7x + 10 = 0. Hai nghiệm là:','2 và 5',['1 và 10','3 và 4'],'2 + 5 = 7 và 2 × 5 = 10.'),
+Qz('x² − 3x + 2 = 0 có 1 − 3 + 2 = 0 nên một nghiệm là:','1',['2','0'],'a + b + c = 0 thì x = 1.'),
+Qz('x² − 6x + 8 = 0. Tổng hai nghiệm là:','6',['8','−6'],'Số đứng trước x, đổi dấu.')]),
+A('Giải bài toán bằng cách lập phương trình','📋','Tập 2 · Chương VI · Bài 21 · tr.25','Lập và giải phương trình từ bài toán thực tế.','Gọi ẩn là x, viết phương trình từ đề bài, giải rồi kiểm tra x có phù hợp không (độ dài phải dương). Ví dụ hai số tự nhiên liên tiếp có tích 12: x(x + 1) = 12 nên x = 3 và số kia là 4.','Ví dụ hình chữ nhật có chiều dài hơn chiều rộng 2 m và diện tích 15 m². Gọi chiều rộng x thì x(x + 2) = 15 nên x = 3 (loại x = −5). Chiều dài là 5 m.','x(x + 2) = 15',[
+Qz('Hai số tự nhiên liên tiếp có tích 12. Số bé là:','3',['4','2'],'3 × 4 = 12.'),
+Qz('Hai số tự nhiên liên tiếp có tích 20. Số lớn là:','5',['4','10'],'4 × 5 = 20.'),
+Qz('Hình chữ nhật dài hơn rộng 2 m, diện tích 15 m². Chiều rộng là:','3 m',['5 m','2 m'],'3 × 5 = 15.'),
+Qz('Hình chữ nhật dài hơn rộng 2 m, diện tích 15 m². Chiều dài là:','5 m',['3 m','7 m'],'Chiều rộng 3 m cộng 2 m.'),
+Y('Độ dài một cạnh có thể là số âm không?',false,'Độ dài luôn dương.'),
+Qz('Sau khi giải phương trình, em cần làm gì?','Kiểm tra điều kiện và trả lời',['Bỏ qua','Vẽ đồ thị'],'Loại nghiệm không phù hợp.')]),
+A('Bảng tần số và biểu đồ tần số','📊','Tập 2 · Chương VII · Bài 22 · tr.32','Đọc bảng tần số và tìm giá trị xuất hiện nhiều nhất.','Mẫu dữ liệu là các số liệu em thu thập được. Tần số là số lần một giá trị xuất hiện. Ví dụ bạn Huy ghi cỡ giày của các bạn nam: cỡ 38 xuất hiện 8 lần thì tần số của cỡ 38 là 8.','Bảng tần số cho biết tần số của từng giá trị. Ví dụ cỡ giày 36: 5 đôi, 37: 4 đôi, 38: 8 đôi, 39: 2 đôi, 40: 3 đôi. Tổng 5 + 4 + 8 + 2 + 3 = 22 là cỡ mẫu. Cỡ 38 có tần số lớn nhất nên cần mua nhiều nhất.','cỡ 38: 8 đôi',[
+Qz('Cỡ giày 38 xuất hiện 8 lần. Tần số của cỡ 38 là:','8',['38','22'],'Tần số là số lần xuất hiện.'),
+Qz('Cỡ 36: 5 đôi, 37: 4 đôi, 38: 8 đôi, 39: 2 đôi, 40: 3 đôi. Cỡ nào có tần số lớn nhất?','Cỡ 38',['Cỡ 36','Cỡ 40'],'8 là số lớn nhất.'),
+Qz('Cỡ 36: 5 đôi, 37: 4 đôi, 38: 8 đôi, 39: 2 đôi, 40: 3 đôi. Cỡ nào có tần số bé nhất?','Cỡ 39',['Cỡ 38','Cỡ 37'],'2 là số bé nhất.'),
+Qz('Cỡ 36: 5 đôi, 37: 4 đôi, 38: 8 đôi, 39: 2 đôi, 40: 3 đôi. Tổng số đôi giày là:','22',['20','24'],'5 + 4 + 8 + 2 + 3.'),
+Qz('Tần số là gì?','Số lần giá trị xuất hiện',['Giá trị lớn nhất','Tổng các giá trị'],'Đếm số lần.'),
+Qz('Trong biểu đồ cột, cột cao hơn ứng với:','Tần số lớn hơn',['Tần số bé hơn','Không liên quan'],'Cột cao nghĩa là nhiều hơn.')]),
+A('Bảng tần số tương đối và biểu đồ tần số tương đối','🥧','Tập 2 · Chương VII · Bài 23 · tr.38','Tính tần số tương đối theo phần trăm.','Tần số tương đối bằng tần số chia tổng số liệu, thường viết phần trăm. Ví dụ lớp 10 bạn, 5 bạn được điểm 7: tần số tương đối là 5/10 = 50%.','Tổng các tần số tương đối bằng 100%. Biểu đồ tần số tương đối có thể là biểu đồ cột hoặc biểu đồ hình quạt tròn. Ví dụ điểm 6 có 3/10 = 30%, điểm 8 có 2/10 = 20%.','5/10 = 50%',[
+Qz('Lớp 10 bạn, 5 bạn được điểm 7. Tần số tương đối là:','50%',['5%','10%'],'5 chia 10.'),
+Qz('Lớp 10 bạn, 3 bạn được điểm 6. Tần số tương đối là:','30%',['3%','60%'],'3 chia 10.'),
+Qz('Lớp 20 bạn, 5 bạn thích bóng đá. Tần số tương đối là:','25%',['5%','20%'],'5/20 = 1/4.'),
+Qz('Tổng các tần số tương đối bằng:','100%',['10%','50%'],'Cả mẫu là 100%.'),
+Qz('Tần số tương đối được tính bằng:','Tần số chia tổng số liệu',['Tần số nhân tổng','Tần số cộng tổng'],'Là một phần của cả mẫu.'),
+Qz('Biểu đồ nào biểu diễn phần trăm bằng các hình quạt?','Biểu đồ hình quạt tròn',['Biểu đồ cột kép','Bảng nhân'],'Quạt là một phần của hình tròn.')]),
+A('Bảng tần số ghép nhóm','📏','Tập 2 · Chương VII · Bài 24 · tr.46','Chia số liệu thành các nhóm.','Khi số liệu nhiều, ta chia thành các nhóm, ví dụ 150 đến dưới 155 và 155 đến dưới 160. Đếm số liệu ở mỗi nhóm để có tần số ghép nhóm.','Độ rộng của nhóm bằng đầu mút phải trừ đầu mút trái. Ví dụ nhóm 150 đến 155 có độ rộng 5. Tần số tương đối ghép nhóm tính như bình thường. Dùng bảng và biểu đồ để nhận xét số liệu.','150 đến dưới 155',[
+Qz('Nhóm từ 150 đến dưới 155 có độ rộng:','5',['150','155'],'155 − 150.'),
+Qz('Chiều cao 152 cm thuộc nhóm nào?','150 đến dưới 155',['155 đến dưới 160','145 đến dưới 150'],'152 nằm giữa 150 và 155.'),
+Qz('Chiều cao 157 cm thuộc nhóm nào?','155 đến dưới 160',['150 đến dưới 155','160 đến dưới 165'],'157 nằm giữa 155 và 160.'),
+Qz('Một nhóm có 4 bạn, cả lớp 20 bạn. Tần số tương đối là:','20%',['4%','80%'],'4/20 = 1/5.'),
+Qz('Vì sao cần ghép nhóm?','Số liệu nhiều, ghép cho gọn',['Để khó hơn','Không có lí do'],'Giúp bảng ngắn và dễ nhìn.'),
+Qz('Nhóm từ 160 đến dưới 170 có độ rộng:','10',['5','160'],'170 − 160.')]),
+A('Phép thử ngẫu nhiên và không gian mẫu','🎲','Tập 2 · Chương VIII · Bài 25 · tr.56','Liệt kê các kết quả có thể của phép thử.','Phép thử ngẫu nhiên là thí nghiệm mà ta không biết trước kết quả, ví dụ tung đồng xu. Không gian mẫu là tập hợp tất cả kết quả có thể: {sấp; ngửa}.','Quay tấm bìa 4 ô (1, 2, 3, 4) hai lần: có 4 × 4 = 16 kết quả (a; b). Tung xúc xắc: không gian mẫu là {1; 2; 3; 4; 5; 6}. Tung hai đồng xu: {SS; SN; NS; NN}, có 4 kết quả.','🪙 🎲',[
+Qz('Tung một đồng xu có mấy kết quả có thể?','2',['1','6'],'Sấp hoặc ngửa.'),
+Qz('Tung một xúc xắc có mấy kết quả có thể?','6',['4','12'],'Các mặt từ 1 đến 6.'),
+Qz('Không gian mẫu là gì?','Tập tất cả kết quả có thể',['Một kết quả','Số lần thử'],'Gồm mọi kết quả có thể xảy ra.'),
+Qz('Tung hai đồng xu có mấy kết quả có thể?','4',['2','3'],'SS, SN, NS, NN.'),
+Qz('Phép nào là phép thử ngẫu nhiên?','Tung đồng xu',['Tính 2 + 3','Đo cạnh hình vuông'],'Không biết trước kết quả.'),
+Qz('Rút một thẻ từ hộp có 5 thẻ khác nhau. Có mấy kết quả có thể?','5',['1','10'],'Mỗi thẻ là một kết quả.')]),
+A('Xác suất của biến cố liên quan tới phép thử','🎯','Tập 2 · Chương VIII · Bài 26 · tr.60','Tính xác suất bằng số kết quả thuận lợi chia số kết quả có thể.','Xác suất của biến cố bằng số kết quả thuận lợi chia số kết quả có thể. Ví dụ tung xúc xắc, biến cố ra mặt chẵn có 3 kết quả (2, 4, 6) nên xác suất là 3/6 = 1/2.','Viết P(E) = n(E) chia n(Ω), trong đó n(E) là số kết quả thuận lợi và n(Ω) là số kết quả có thể. Xác suất luôn từ 0 đến 1. Biến cố chắc chắn có xác suất 1, biến cố không thể xảy ra có xác suất 0. Ví dụ hộp có 3 bi đỏ và 2 bi xanh, lấy 1 bi: xác suất được bi đỏ là 3/5.','thuận lợi / có thể',[
+Qz('Tung xúc xắc. Xác suất ra mặt 6 là:','1/6',['1/2','6'],'Một mặt trong sáu mặt.'),
+Qz('Tung xúc xắc. Xác suất ra mặt chẵn là:','1/2',['1/6','2/3'],'Ba mặt chẵn trong sáu mặt.'),
+Qz('Hộp có 3 bi đỏ, 2 bi xanh. Xác suất lấy được bi đỏ là:','3/5',['2/5','3/2'],'3 bi đỏ trong 5 bi.'),
+Qz('Biến cố chắc chắn có xác suất bằng:','1',['0','1/2'],'Luôn xảy ra.'),
+Qz('Biến cố không thể xảy ra có xác suất bằng:','0',['1','1/2'],'Không bao giờ xảy ra.'),
+Qz('Tung đồng xu. Xác suất ra mặt ngửa là:','1/2',['1','0'],'Một mặt trong hai mặt.')]),
+A('Góc nội tiếp','🔵','Tập 2 · Chương IX · Bài 27 · tr.67','Tính góc nội tiếp từ số đo cung bị chắn.','Góc nội tiếp là góc có đỉnh nằm trên đường tròn và hai cạnh chứa hai dây. Số đo góc nội tiếp bằng một nửa số đo cung bị chắn. Ví dụ cung 80° thì góc nội tiếp là 40°.','Các góc nội tiếp cùng chắn một cung thì bằng nhau. Góc nội tiếp chắn nửa đường tròn là góc vuông (90°). Góc nội tiếp bằng một nửa góc ở tâm cùng chắn một cung.','cung 80° → góc 40°',[
+Qz('Cung bị chắn 80°. Góc nội tiếp bằng:','40°',['80°','160°'],'Một nửa của 80°.'),
+Qz('Cung bị chắn 100°. Góc nội tiếp bằng:','50°',['100°','200°'],'Một nửa của 100°.'),
+Qz('Góc nội tiếp chắn nửa đường tròn bằng:','90°',['180°','45°'],'Một nửa của 180°.'),
+Qz('Đỉnh của góc nội tiếp nằm ở đâu?','Trên đường tròn',['Ở tâm','Ngoài đường tròn'],'Nằm trên đường tròn.'),
+Qz('Góc ở tâm 120°. Góc nội tiếp cùng chắn cung đó bằng:','60°',['120°','240°'],'Một nửa góc ở tâm.'),
+Qz('Các góc nội tiếp cùng chắn một cung thì:','Bằng nhau',['Khác nhau','Đều bằng 90°'],'Cùng chắn một cung.')]),
+A('Đường tròn ngoại tiếp và đường tròn nội tiếp','🔺⭕','Tập 2 · Chương IX · Bài 28 · tr.72','Phân biệt đường tròn ngoại tiếp và nội tiếp tam giác.','Đường tròn ngoại tiếp tam giác đi qua ba đỉnh, tâm là giao điểm ba đường trung trực. Đường tròn nội tiếp tiếp xúc ba cạnh, tâm là giao điểm ba đường phân giác.','Tam giác vuông có tâm đường tròn ngoại tiếp là trung điểm cạnh huyền, bán kính bằng nửa cạnh huyền. Tam giác đều cạnh a có bán kính ngoại tiếp bằng a√3/3.','🔺⭕',[
+Qz('Đường tròn đi qua ba đỉnh của tam giác gọi là:','Đường tròn ngoại tiếp',['Đường tròn nội tiếp','Đường tròn nhỏ'],'Ngoại tiếp đi qua ba đỉnh.'),
+Qz('Đường tròn tiếp xúc với ba cạnh của tam giác gọi là:','Đường tròn nội tiếp',['Đường tròn ngoại tiếp','Đường tròn lớn'],'Nội tiếp nằm bên trong tam giác.'),
+Qz('Tâm đường tròn ngoại tiếp là giao điểm ba đường nào?','Đường trung trực',['Đường phân giác','Đường vẽ tùy ý'],'Ba đường trung trực.'),
+Qz('Tâm đường tròn nội tiếp là giao điểm ba đường nào?','Đường phân giác',['Đường trung trực','Đường vẽ tùy ý'],'Ba đường phân giác.'),
+Qz('Tam giác vuông có cạnh huyền 10. Bán kính đường tròn ngoại tiếp là:','5',['10','20'],'Một nửa cạnh huyền.'),
+Qz('Tâm đường tròn ngoại tiếp tam giác vuông nằm ở:','Trung điểm cạnh huyền',['Đỉnh góc vuông','Trung điểm cạnh góc vuông'],'Giữa cạnh huyền.')]),
+A('Tứ giác nội tiếp','🔷','Tập 2 · Chương IX · Bài 29 · tr.80','Dùng tính chất hai góc đối bù nhau.','Tứ giác nội tiếp là tứ giác có bốn đỉnh nằm trên một đường tròn. Tổng hai góc đối của tứ giác nội tiếp bằng 180°.','Hình chữ nhật và hình vuông là tứ giác nội tiếp. Nếu một góc của tứ giác nội tiếp là 70° thì góc đối là 110°.','180°',[
+Qz('Tứ giác nội tiếp có bốn đỉnh nằm trên:','Một đường tròn',['Một đường thẳng','Hai đường tròn'],'Cùng một đường tròn.'),
+Qz('Tổng hai góc đối của tứ giác nội tiếp bằng:','180°',['90°','360°'],'Hai góc đối bù nhau.'),
+Qz('Tứ giác nội tiếp có một góc 70°. Góc đối là:','110°',['70°','290°'],'180° − 70°.'),
+Qz('Hình nào là tứ giác nội tiếp?','Hình chữ nhật',['Hình thoi không phải hình vuông','Hình bình hành không phải hình chữ nhật'],'Hai góc đối đều 90° nên cộng lại 180°.'),
+Qz('Tứ giác nội tiếp có một góc 100°. Góc đối là:','80°',['100°','260°'],'180° − 100°.'),
+Y('Hình vuông có nội tiếp được đường tròn không?',true,'Bốn đỉnh cùng nằm trên một đường tròn.')]),
+A('Đa giác đều','⬡','Tập 2 · Chương IX · Bài 30 · tr.84','Nhận biết đa giác đều và tính góc của nó.','Đa giác đều có tất cả các cạnh bằng nhau và tất cả các góc bằng nhau. Ví dụ tam giác đều, hình vuông, ngũ giác đều, lục giác đều.','Mỗi góc của đa giác đều n cạnh bằng (n − 2) × 180° chia n. Hình vuông: 90°. Lục giác đều: 120°. Mọi đa giác đều đều nội tiếp được đường tròn.','⬡ ⬠ ⬜',[
+Qz('Hình vuông có mấy cạnh?','4',['3','5'],'Hình vuông có bốn cạnh.'),
+Qz('Lục giác đều có mấy cạnh?','6',['5','8'],'Lục nghĩa là sáu.'),
+Qz('Ngũ giác đều có mấy cạnh?','5',['4','6'],'Ngũ nghĩa là năm.'),
+Qz('Mỗi góc của hình vuông bằng:','90°',['60°','120°'],'Hình vuông có góc vuông.'),
+Qz('Mỗi góc của lục giác đều bằng:','120°',['60°','90°'],'(6 − 2) × 180° chia 6.'),
+Qz('Mỗi góc của tam giác đều bằng:','60°',['90°','45°'],'180° chia 3.')]),
+A('Hình trụ và hình nón','🥫','Tập 2 · Chương X · Bài 31 · tr.93','Nhận biết hình trụ, hình nón và tính thể tích.','Hình trụ có hai đáy là hai hình tròn bằng nhau. Thể tích hình trụ bằng π × R² × h. Hình nón có một đáy tròn và một đỉnh, thể tích bằng một phần ba π R² h.','Diện tích xung quanh hình trụ bằng 2πRh. Ví dụ R = 5 cm, h = 10 cm (π ≈ 3,14): V = 3,14 × 25 × 10 = 785 cm³. Hình nón cùng R và h có thể tích 785 chia 3, xấp xỉ 261,7 cm³.','🥫 🍦',[
+Qz('Hình trụ có mấy đáy?','2',['1','3'],'Một đáy trên, một đáy dưới.'),
+Qz('Hình nón có mấy đáy?','1',['2','0'],'Một đáy tròn và một đỉnh.'),
+Qz('Đáy của hình trụ là hình gì?','Hình tròn',['Hình vuông','Hình tam giác'],'Hai hình tròn bằng nhau.'),
+Qz('Thể tích hình trụ là:','πR²h',['2πRh','πRh'],'Diện tích đáy nhân chiều cao.'),
+Qz('Hình trụ R = 5 cm, h = 10 cm, π ≈ 3,14. Thể tích là:','785 cm³',['314 cm³','157 cm³'],'3,14 × 25 × 10.'),
+Qz('Thể tích hình nón bằng bao nhiêu phần thể tích hình trụ cùng đáy, cùng chiều cao?','Một phần ba',['Một nửa','Gấp đôi'],'Hình nón bằng một phần ba hình trụ.')]),
+A('Hình cầu','🏀','Tập 2 · Chương X · Bài 32 · tr.101','Nhận biết hình cầu và công thức diện tích, thể tích.','Hình cầu là hình tròn xoay, mọi điểm trên mặt cầu cách tâm một khoảng bằng bán kính R. Quả bóng và quả địa cầu là hình cầu.','Diện tích mặt cầu bằng 4πR². Thể tích hình cầu bằng 4/3 πR³. Ví dụ R = 3 cm, π ≈ 3,14: S = 4 × 3,14 × 9 = 113,04 cm²; V = 4/3 × 3,14 × 27 = 113,04 cm³.','🏀 🌍',[
+Qz('Vật nào có dạng hình cầu?','Quả bóng',['Cái hộp','Cái thước'],'Tròn đều mọi phía.'),
+Qz('Mọi điểm trên mặt cầu cách tâm một khoảng bằng:','Bán kính',['Đường kính','Chu vi'],'Đó là bán kính R.'),
+Qz('Diện tích mặt cầu là:','4πR²',['πR²','2πR'],'Bốn nhân pi nhân R bình phương.'),
+Qz('Thể tích hình cầu là:','4/3 πR³',['πR²h','πR³'],'Bốn phần ba pi R lập phương.'),
+Qz('Đường kính hình cầu 10 cm. Bán kính là:','5 cm',['10 cm','20 cm'],'Một nửa đường kính.'),
+Qz('Quả địa cầu có dạng:','Hình cầu',['Hình trụ','Hình nón'],'Giống quả bóng.')]),
+A('Giải phương trình, hệ phương trình và vẽ đồ thị với GeoGebra','💻','Tập 2 · Hoạt động thực hành · tr.111','Làm quen việc vẽ đồ thị bằng phần mềm.','GeoGebra là phần mềm vẽ đồ thị và giải toán. Em nhập hàm số, ví dụ y = x², phần mềm vẽ ra parabol. Em nhờ thầy cô hướng dẫn cùng em.','Nhập hàm số vào ô lệnh để vẽ đồ thị. Nhập hai phương trình của hệ để xem giao điểm: tọa độ giao điểm là nghiệm của hệ. Dùng công cụ Giao điểm để tìm.','y = x²',[
+Qz('Đồ thị của y = x² là:','Parabol',['Đường thẳng','Hình tròn'],'Đường cong có đỉnh O.'),
+Qz('Giao điểm của hai đường thẳng cho ta:','Nghiệm của hệ phương trình',['Chu vi','Diện tích'],'Cặp số thỏa cả hai phương trình.'),
+Qz('Để vẽ đồ thị, em nhập hàm số vào đâu?','Ô lệnh',['Thanh âm lượng','Ngăn kéo'],'GeoGebra có ô nhập lệnh.'),
+Qz('Khi chưa biết dùng phần mềm, em nên:','Nhờ thầy cô hướng dẫn',['Bỏ cuộc','Tắt máy'],'Hỏi người lớn là cách tốt.'),
+Qz('y = x². Khi x = 2 thì y bằng:','4',['2','8'],'2 × 2.'),
+Qz('GeoGebra dùng để:','Vẽ đồ thị và hình',['Nấu ăn','Gọi điện'],'Phần mềm toán học.')]),
+A('Vẽ hình đơn giản với GeoGebra','🖥️','Tập 2 · Hoạt động thực hành · tr.115','Dùng GeoGebra vẽ đường tròn và tam giác.','Em dùng GeoGebra vẽ đường tròn, tam giác và hình khối. Em thử vẽ đường tròn tâm O bán kính 3 rồi đo độ dài.','Công cụ Đường tròn: bấm vào tâm rồi nhập bán kính. Công cụ Đa giác vẽ tam giác. Phần mềm tính sẵn chu vi và diện tích để em kiểm tra kết quả tự tính.','⭕ 🔺',[
+Qz('Công cụ nào dùng để vẽ đường tròn?','Đường tròn',['Đoạn thẳng','Cân'],'Công cụ có tên là hình cần vẽ.'),
+Qz('Muốn vẽ đường tròn, em bấm vào đâu trước?','Tâm',['Cạnh','Ngoài màn hình'],'Cần có tâm trước.'),
+Qz('Đường tròn bán kính 3 có đường kính là:','6',['3','9'],'Gấp đôi bán kính.'),
+Qz('Công cụ nào dùng để vẽ tam giác?','Đa giác',['Điểm','Góc'],'Tam giác là một đa giác.'),
+Qz('Sau khi vẽ, em kiểm tra bằng cách:','So với kết quả tự tính',['Không kiểm tra','Xóa hình'],'So sánh hai kết quả.'),
+Qz('Phần mềm có thể tính sẵn:','Chu vi và diện tích',['Mùi vị','Nhiệt độ phòng'],'Giúp em kiểm tra.')]),
+A('Bảng tần số, biểu đồ bằng Excel','📑','Tập 2 · Hoạt động thực hành · tr.120','Dùng bảng tính để đếm tần số và vẽ biểu đồ.','Excel là phần mềm bảng tính. Em nhập số liệu vào các ô, dùng hàm đếm để tìm tần số rồi chọn biểu đồ để vẽ cột.','Hàm COUNTIF đếm số lần một giá trị xuất hiện. Tần số tương đối bằng tần số chia tổng, định dạng phần trăm. Chọn vùng dữ liệu rồi chọn Insert, sau đó chọn biểu đồ cột.','A1 | B1',[
+Qz('Excel là phần mềm gì?','Bảng tính',['Vẽ tranh','Nghe nhạc'],'Có các ô để nhập số liệu.'),
+Qz('Hàm đếm số lần một giá trị xuất hiện là:','COUNTIF',['SUM','MAX'],'Đếm theo điều kiện.'),
+Qz('Điểm 7 xuất hiện 5 lần trong 10 điểm. Tần số tương đối là:','50%',['5%','7%'],'5 chia 10.'),
+Qz('Em vẽ biểu đồ cột bằng cách chọn:','Insert rồi biểu đồ cột',['File rồi Thoát','Home rồi In đậm'],'Mục Insert có biểu đồ.'),
+Qz('Mỗi ô trong bảng tính chứa:','Một dữ liệu',['Cả cuốn sách','Một bài hát'],'Mỗi ô một dữ liệu.'),
+Qz('Muốn cộng cả một cột số, em dùng hàm:','SUM',['COUNTIF','TODAY'],'SUM là tổng.')]),
+A('Gene trội, gene lặn trong các thế hệ lai','🌱','Tập 2 · Hoạt động thực hành · tr.125','Dùng xác suất để tính kết quả lai.','Mỗi cây có cặp gene. Gene trội viết bằng chữ hoa A, gene lặn viết bằng chữ thường a. Khi lai hai cây Aa với nhau, con có thể là AA, Aa, aA hoặc aa.','Có 4 kết quả có thể xảy ra với khả năng như nhau, nên xác suất con là aa bằng 1/4, xác suất con có gene trội A (kiểu hình trội) bằng 3/4.','AA Aa aA aa',[
+Qz('Lai Aa với Aa. Có mấy kết quả có thể?','4',['2','3'],'AA, Aa, aA, aa.'),
+Qz('Lai Aa với Aa. Xác suất con là aa bằng:','1/4',['1/2','3/4'],'Một kết quả trong bốn.'),
+Qz('Lai Aa với Aa. Xác suất con có gene trội A bằng:','3/4',['1/4','1/2'],'AA, Aa, aA là ba kết quả.'),
+Qz('Gene trội thường viết bằng:','Chữ hoa',['Chữ thường','Số'],'Ví dụ chữ A.'),
+Qz('Gene lặn thường viết bằng:','Chữ thường',['Chữ hoa','Dấu cộng'],'Ví dụ chữ a.'),
+Qz('Cây AA lai cây aa. Con luôn là:','Aa',['AA','aa'],'Một gene từ mỗi cây.')])
+];
+const L=[...P1,...P2];
+const EXT={
+0:{c:1,u:'Bài toán “quýt, cam mười bảy quả tươi”: biết tổng số quả, ta viết x + y = 17 để tìm số cam và số quýt.',w:['Gọi x là số cam, y là số quýt.','Đề cho tổng 17 quả nên x + y = 17.','Thử cặp (10; 7): 10 + 7 = 17, đúng. Vậy (10; 7) là một nghiệm.']},
+1:{c:0,u:'Giải hệ giúp tìm hai số khi biết tổng và hiệu, như tính giá hai món hàng.',w:['Viết hai phương trình: x + y = 5 và x − y = 1.','Cộng hai vế: 2x = 6.','Chia 2 được x = 3. Thay vào x + y = 5 được y = 2.','Thử lại: 3 + 2 = 5 và 3 − 2 = 1, đúng.']},
+2:{c:0,u:'Dùng khi biết tổng tiền mua hai loại hàng, ví dụ bút và vở.',w:['Gọi giá bút là x, giá vở là y (nghìn đồng).','2 bút và 1 vở: 2x + y = 11. 1 bút và 1 vở: x + y = 8.','Trừ hai phương trình: x = 3. Thay vào: y = 5.','Trả lời: bút 3 nghìn, vở 5 nghìn.']},
+3:{c:1,u:'Dùng để tìm số chưa biết, ví dụ số tiền còn thiếu khi mua hàng.',w:['Phương trình 2x − 6 = 0.','Chuyển −6 sang vế phải: 2x = 6.','Chia hai vế cho 2: x = 3.','Thử lại: 2 × 3 − 6 = 0, đúng.']},
+4:{c:0,u:'Dùng để so sánh giá tiền, quãng đường, cân nặng.',w:['Biết 3 < 5.','Cộng 2 vào hai vế: 5 < 7.','Nhân hai vế với −2 được −6 và −10, nên đổi chiều: −6 > −10.']},
+5:{c:0,u:'Dùng khi cần biết đủ hay thiếu, ví dụ số tiền phải có để mua đồ.',w:['Bất phương trình x + 2 > 5.','Chuyển 2 sang vế phải: x > 3.','Chọn thử x = 4: 4 + 2 = 6, lớn hơn 5, đúng.']},
+6:{c:1,u:'Tính cạnh hình vuông khi biết diện tích, ví dụ nền nhà hình vuông 25 m².',w:['Nền nhà hình vuông có diện tích 25 m².','Cạnh a thỏa a × a = 25.','Vì 5 × 5 = 25 nên √25 = 5.','Cạnh nền nhà dài 5 m.']},
+7:{c:0,u:'Giúp tính nhanh căn của số lớn mà không cần máy tính.',w:['Tính √(100 × 25).','Tách thành √100 × √25.','Tính 10 × 5 = 50.']},
+8:{c:0,u:'Giúp viết kết quả gọn khi tính cạnh hay khoảng cách.',w:['Rút gọn √12.','Viết 12 = 4 × 3 nên √12 = √4 × √3.','√4 = 2 nên √12 = 2√3.']},
+9:{c:0,u:'Dùng khi tính cạnh khối lập phương từ thể tích, ví dụ thùng 27 lít.',w:['Thùng hình lập phương có thể tích 27 dm³.','Cạnh a thỏa a × a × a = 27.','3 × 3 × 3 = 27 nên cạnh dài 3 dm.']},
+10:{c:0,u:'Dùng để đo độ dốc của đường, chiều cao cây và tòa nhà.',w:['Tam giác vuông có cạnh 3, 4 và cạnh huyền 5. Chọn góc α đối cạnh 3.','sin α = cạnh đối chia cạnh huyền = 3/5.','cos α = cạnh kề chia cạnh huyền = 4/5.','tan α = cạnh đối chia cạnh kề = 3/4.']},
+11:{c:1,u:'Kiểm tra góc vuông của góc tường, khung cửa bằng bộ ba cạnh 3 – 4 – 5.',w:['Hai cạnh góc vuông dài 3 m và 4 m.','Cạnh huyền² = 3² + 4² = 9 + 16 = 25.','Cạnh huyền = √25 = 5 m.']},
+12:{c:1,u:'Bánh xe, đĩa, mặt bàn tròn, miệng giếng đều là hình tròn.',w:['Bán kính R = 5 cm.','Đường kính = 2 × 5 = 10 cm.','Điểm cách tâm 3 cm nằm trong đường tròn vì 3 < 5.']},
+13:{c:0,u:'Dùng khi nói về mặt đồng hồ, đĩa quay, vòng tròn chia phần.',w:['Góc ở tâm 90° chắn cung 90°.','Cả đường tròn là 360°.','Cung 90° bằng một phần tư vòng tròn.']},
+14:{c:1,u:'Tính quãng đường xe đạp đi: bánh xe quay một vòng đi được một chu vi. Cũng dùng để vẽ biểu đồ hình quạt, ví dụ 40% là 144°.',w:['Bánh xe có đường kính 65 cm, lấy π ≈ 3,14.','Chu vi C = 3,14 × 65 = 204,1 cm.','Bánh xe quay 10 vòng đi được 204,1 × 10 = 2 041 cm, khoảng 20,4 m.']},
+15:{c:0,u:'Biết đường thẳng có chạm vào đường tròn hay không, ví dụ thanh gỗ chạm bánh xe.',w:['Đường tròn có bán kính R = 5.','Khoảng cách từ tâm đến đường thẳng d = 5.','d = R nên đường thẳng tiếp xúc với đường tròn.']},
+16:{c:0,u:'Dùng khi hai bánh răng hay hai vòng tròn chạm nhau hoặc chồng lên nhau.',w:['R = 5, r = 3, khoảng cách hai tâm d = 8.','R + r = 5 + 3 = 8.','d = R + r nên hai đường tròn tiếp xúc ngoài.']},
+17:{c:1,u:'Pha nước muối, nước đường, nước rửa tay theo đúng nồng độ.',w:['Muốn có 200 g dung dịch muối 10%.','Khối lượng muối = 200 × 10 : 100 = 20 g.','Khối lượng nước = 200 − 20 = 180 g.','Hòa 20 g muối vào 180 g nước.']},
+18:{c:0,u:'Đo chiều cao cột cờ, cây, nhà mà không cần leo lên.',w:['Đứng cách cột 10 m, nhìn ngọn cột với góc 45°.','tan 45° = 1.','Chiều cao = 10 × 1 = 10 m (chưa cộng chiều cao của mắt).']},
+19:{c:0,u:'Mô tả dây cáp cầu treo, vòi nước phun, đường bay của quả bóng.',w:['Hàm số y = 2x².','Với x = 3: y = 2 × 3² = 2 × 9.','y = 18.']},
+20:{c:0,u:'Tính kích thước hình chữ nhật khi biết diện tích.',w:['x² − 5x + 6 = 0 có a = 1, b = −5, c = 6.','Δ = (−5)² − 4 × 1 × 6 = 25 − 24 = 1.','x = (5 + 1) : 2 = 3 hoặc x = (5 − 1) : 2 = 2.']},
+21:{c:0,u:'Tìm hai số khi biết tổng và tích.',w:['Hai số có tổng 7 và tích 12.','Chúng là nghiệm của x² − 7x + 12 = 0.','Thử 3 + 4 = 7 và 3 × 4 = 12, nên hai số là 3 và 4.']},
+22:{c:0,u:'Tính kích thước mảnh vườn, nền nhà từ diện tích đã biết.',w:['Hình chữ nhật dài hơn rộng 2 m, diện tích 15 m².','Gọi chiều rộng x thì x(x + 2) = 15, tức x² + 2x − 15 = 0.','Nghiệm x = 3 (loại x = −5 vì độ dài phải dương).','Chiều rộng 3 m, chiều dài 5 m.']},
+23:{c:1,u:'Cửa hàng giày biết cỡ nào bán chạy nhất để nhập nhiều hơn.',w:['Ghi lại cỡ giày của các bạn nam.','Đếm từng cỡ: 36: 5 đôi, 37: 4 đôi, 38: 8 đôi, 39: 2 đôi, 40: 3 đôi.','Cỡ 38 có tần số lớn nhất, nên cần mua nhiều nhất.']},
+24:{c:1,u:'Đọc kết quả khảo sát bằng phần trăm, như biểu đồ tỉ lệ người đã tiêm vaccine.',w:['Lớp có 20 bạn, 5 bạn thích bóng đá.','Tần số tương đối = 5 chia 20.','5 : 20 = 1/4 = 25%.']},
+25:{c:0,u:'Gom số liệu nhiều, như chiều cao cả lớp, vào các nhóm cho gọn.',w:['Chiều cao của một bạn là 152 cm.','Các nhóm: 145 đến dưới 150, 150 đến dưới 155, 155 đến dưới 160.','152 thuộc nhóm 150 đến dưới 155.']},
+26:{c:1,u:'Tung xúc xắc, quay vòng may mắn, rút thăm.',w:['Quay tấm bìa 4 ô được đánh số 1, 2, 3, 4.','Một lần quay có 4 kết quả.','Quay hai lần có 4 × 4 = 16 kết quả.']},
+27:{c:1,u:'Hiểu khả năng thắng khi chơi trò may rủi, khi rút thăm.',w:['Hộp có 3 bi đỏ và 2 bi xanh.','Có tất cả 5 bi, trong đó có 3 bi đỏ.','Xác suất lấy được bi đỏ là 3 chia 5, bằng 3/5.']},
+28:{c:0,u:'Dùng trong thiết kế bánh xe, mặt đồng hồ, vòng tròn.',w:['Cung bị chắn là 80°.','Góc nội tiếp bằng một nửa số đo cung.','80 : 2 = 40°.']},
+29:{c:0,u:'Tìm tâm của chiếc bàn tròn đi qua ba điểm cho trước.',w:['Cạnh huyền của tam giác vuông dài 10.','Tâm đường tròn ngoại tiếp là trung điểm cạnh huyền.','Bán kính = 10 : 2 = 5.']},
+30:{c:0,u:'Kiểm tra hai góc đối của một khung hình có cộng lại bằng 180° hay không.',w:['Tứ giác nội tiếp có một góc 70°.','Hai góc đối cộng lại bằng 180°.','Góc đối = 180° − 70° = 110°.']},
+31:{c:1,u:'Gạch lát nền, tổ ong, bông tuyết, biển báo hình đa giác.',w:['Lục giác đều có 6 cạnh.','Mỗi góc = (6 − 2) × 180° chia 6.','4 × 180° : 6 = 120°.']},
+32:{c:1,u:'Tính lượng nước trong thùng hình trụ, lon sữa.',w:['Thùng hình trụ có bán kính đáy 5 cm, cao 10 cm.','V = 3,14 × 5 × 5 × 10.','V = 785 cm³, khoảng 0,785 lít.']},
+33:{c:1,u:'Tính lượng khí trong quả bóng, thể tích quả địa cầu.',w:['Quả cầu có bán kính R = 3 cm.','S = 4 × 3,14 × 3 × 3 = 113,04 cm².','V = 4/3 × 3,14 × 27 = 113,04 cm³.']},
+34:{c:0,u:'Vẽ nhanh đồ thị hàm số và tìm nghiệm của hệ phương trình.',w:['Mở GeoGebra.','Nhập y = x² vào ô lệnh.','Quan sát parabol hiện ra.']},
+35:{c:0,u:'Vẽ hình chính xác để kiểm tra bài tính tay.',w:['Chọn công cụ Đường tròn.','Bấm vào tâm, nhập bán kính 3.','Đọc chu vi và diện tích mà phần mềm tính sẵn.']},
+36:{c:1,u:'Làm bảng thống kê và biểu đồ cho khảo sát của lớp, của trường.',w:['Nhập số liệu vào cột A.','Dùng hàm đếm số lần xuất hiện của mỗi giá trị.','Chọn vùng dữ liệu rồi chèn biểu đồ cột.']},
+37:{c:0,u:'Hiểu vì sao con cái có thể giống hoặc khác bố mẹ.',w:['Lai Aa với Aa.','Các kết quả: AA, Aa, aA, aa, tổng cộng 4 kết quả.','Xác suất con là aa bằng 1/4.']}
+};
+L.forEach((l,i)=>Object.assign(l,EXT[i]));
+const $=s=>document.querySelector(s);
+const stp=t=>t.split(/\.\s+/).filter(Boolean).map((x,i)=>`<div class="sn${/^Ví dụ/.test(x)?" eg":""}"><b>${i+1}</b><span>${x.endsWith(".")?x:x+"."}</span></div>`).join("");
+const hint=()=>{const f=$("#fb");f.className="fb";f.textContent="💡 Gợi ý: "+Q[3]};
+let lv=0,view="home",cur=0,qi=0,sc=0,first=true,T=[],rate=.85,warned=false,st={};
+try{st=JSON.parse(localStorage.getItem("t9")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("t9",JSON.stringify(st))}catch(e){}};
+const tip=m=>{const t=$("#tt");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",4500)};
+const sp=t=>t.replace(/(^|[\s(])−(\d)/g,"$1âm $2").replace(/−/g," trừ ").replace(/\+/g," cộng ").replace(/×/g," nhân ").replace(/=/g," bằng ").replace(/</g," bé hơn ").replace(/>/g," lớn hơn ").replace(/∈/g," thuộc ").replace(/∉/g," không thuộc ").replace(/(\d) : (\d)/g,"$1 chia $2").replace(/(\d),(\d)/g,"$1 phẩy $2").replace(/(\d)\/(\d)/g,"$1 phần $2").replace(/\?/g," bao nhiêu").replace(/°C/g," độ xê").replace(/°/g," độ").replace(/cm³/g," xen-ti-mét khối").replace(/cm²/g," xen-ti-mét vuông").replace(/cm/g," xen-ti-mét").replace(/\{|\}/g,"").replace(/√/g," căn bậc hai của ").replace(/∛/g," căn bậc ba của ").replace(/²/g," bình phương").replace(/³/g," lập phương").replace(/≥/g," lớn hơn hoặc bằng ").replace(/≤/g," bé hơn hoặc bằng ").replace(/≠/g," khác ").replace(/π/g," pi ").replace(/α/g," anpha ").replace(/Δ/g," đen-ta ").replace(/\bsin\b/g," sin ").replace(/\bcos\b/g," cô-sin ").replace(/\btan\b/g," tang ").replace(/\bcot\b/g," cô-tang ").replace(/\|/g," ").replace(/…/g," ");
+function say(i){const s=window.speechSynthesis;if(!s){tip("Thiết bị này chưa hỗ trợ giọng đọc.");return}s.cancel();const u=new SpeechSynthesisUtterance(sp(T[i]));u.lang="vi-VN";u.rate=rate;const v=s.getVoices().find(x=>/^vi/i.test(x.lang));if(v)u.voice=v;else if(!warned){warned=true;tip("Máy chưa có giọng tiếng Việt. Hãy thêm giọng Việt trong phần Cài đặt của máy.")}s.speak(u)}
+const sb=(t,l="🔊 Nghe đọc")=>{T.push(t);return `<button class="say" onclick="say(${T.length-1})">${l}</button>`};
+function vis(v){const m=v.match(/^(\w+):(.*)$/);if(!m)return v;const p=m[2].split(",").map(Number);
+if(m[1]=="pv"){const d=m[2].split(""),b=["trăm","chục","đơn vị"];return `<div class="pv vis">${d.map((x,i)=>`<span>${x}<small>${b[i]}</small></span>`).join("")}</div>`}
+if(m[1]=="n"){let h="";for(let i=p[0];i<=p[1];i++)h+=`<i>${i<0?"−"+-i:i}</i>`;return `<div class="vis"><div class="nl">${h}</div></div>`}
+if(m[1]=="p")return `<div class="pie" style="background:conic-gradient(var(--m1) 0 ${100*p[0]/p[1]}%,var(--card2) 0)"></div><div style="font-size:2rem;font-weight:800">${p[0]}/${p[1]}</div>`;
+if(m[1]=="l"){let h="";for(let i=0;i<=p[0];i++)h+=`<i>${i}</i>`;return `<div class="vis" style="flex-direction:column;align-items:flex-start"><div class="ln" style="width:${p[0]*2.6}rem"></div><div class="nl">${h}</div><div style="font-size:1rem">A ──── B &nbsp; (${p[0]} cm)</div></div>`}
+if(m[1]=="r")return `<div class="vis"><div class="rc" style="width:${p[0]*2.6}rem;height:${p[1]*2.6}rem">dài ${p[0]} cm · rộng ${p[1]} cm</div></div>`;return v}
+function draw(){const a=$("#app");a.className=lv==2?"lv2":"";T=[];
+if(view=="home")return a.innerHTML=`<h1>Cùng học Toán 9 nhé! 🌟</h1><p class="lead">Mỗi bài có chữ to, hình ảnh, giọng đọc tiếng Việt và câu hỏi từng bước. Em chọn cách học phù hợp:</p>
+<div class="grid"><button class="card m1" onclick="setLv(1)"><span class="big">⭐</span><h2>Mức 1 · Học có đánh giá giảm nhẹ</h2><p>Kiến thức cốt lõi, số nhỏ. 6 câu luyện tập, được thử lại, có gợi ý. Đạt khi đúng ngay 4/6 câu.</p><span class="tag t1">Có sao ⭐</span></button>
+<button class="card m2" onclick="setLv(2)"><span class="big">🤝</span><h2>Mức 2 · Học hòa nhập, không đánh giá</h2><p>Học cùng cả lớp theo nội dung SGK, chia thành từng ý ngắn. 4 câu luyện tập chỉ có 2 lựa chọn, có nút gợi ý, không chấm điểm.</p><span class="tag t2">Không chấm điểm</span></button></div>
+<details class="box"><summary>👩‍🏫 Dành cho giáo viên và phụ huynh</summary><p><b>Mức 1</b> (đánh giá giảm nhẹ): giảm số lượng và độ khó, cho dùng vật thật, que tính, tia số; chấp nhận đọc to câu hỏi; mục tiêu đạt khi đúng 4/6 câu, được làm lại nhiều lần.</p><p><b>Mức 2</b> (không đánh giá): học cùng nội dung lớp nhưng mỗi ý một dòng, có số thứ tự; kiến thức nâng cao được gập vào mục “Muốn biết thêm”, chỉ mở khi em sẵn sàng. Câu hỏi chỉ có 2 lựa chọn và có nút gợi ý. Ghi nhận sự cố gắng thay vì điểm số.</p><p>Gợi ý: học 10–15 phút mỗi lần, khen ngợi cụ thể, khuyến khích em nói to đáp án. Có thể dùng thêm đồ vật thật để minh họa.</p><p><b>Gợi ý cho Toán 9:</b> ở Mức 1, ưu tiên các bài có nhãn ⭐ Cốt lõi, gắn với đời sống (tiền, đo đạc, bảng số liệu, pha chế). Cho em dùng máy tính 🧮 trong trang, xem hình và các bước ví dụ, và chỉ giới thiệu bài Mở rộng khi em đã vững. Nhãn Cốt lõi hoặc Mở rộng chỉ là gợi ý, giáo viên điều chỉnh theo kế hoạch giáo dục cá nhân của từng em.</p></details>`;
+if(view=="list")return a.innerHTML=listHTML2();const _x=`<div class="row"><span class="tag ${lv==1?"t1":"t2"}">${lv==1?"Mức 1 · giảm nhẹ":"Mức 2 · không đánh giá"}</span><button class="btn s" onclick="go('home')">Đổi mức</button></div><h1>Chọn bài học</h1>${lv==1?'<p class="lead"><b>⭐ Cốt lõi</b>: nội dung nên học trước, gần với đời sống. <b>Mở rộng</b>: học khi em đã vững hoặc theo gợi ý của thầy cô (nhãn chỉ là gợi ý).</p>':""}<div class="grid">${L.map((l,i)=>`<button class="card" onclick="open_(${i})"><span class="big">${l.e}</span><h2>${l.n}</h2><div class="lead" style="font-size:.85rem">${l.r}</div>${lv==1?`<div>${st[i]?"⭐".repeat(st[i])+"☆".repeat(3-st[i]):"☆☆☆"}</div>`:""}</button>`).join("")}</div>`;
+if(view=="rev")return revPage();const l=L[cur];a.innerHTML=`<button class="btn s" onclick="go('list')">← Các bài học</button><h1>${l.e} ${l.n}</h1><div class="lead">${l.r}</div>
+<div class="box goal"><b>🎯 Hôm nay em sẽ:</b> ${l.g} ${sb(l.g)}</div>
+<div class="box"><h2>📖 Cùng học</h2>${lv==2?stp(l.a):`<p>${l.a}</p>`}<div class="vis">${vis(l.v)}</div>${sb(l.a,"🔊 Nghe đọc bài")}</div>${l.w?`<div class="box"><h2>👣 Ví dụ từng bước</h2><ul style="font-size:1.1rem;padding-left:1.6rem;list-style:'👉 ';line-height:1.9">${l.w.map(t=>`<li>${t}</li>`).join("")}</ul>${sb(l.w.join(". "),"🔊 Nghe các bước")}</div>`:""}${l.u?`<div class="box"><b>🌟 Dùng trong đời sống:</b> ${l.u} ${sb(l.u)}</div>`:""}
+${lv==2?`<details class="box"><summary>🔎 Muốn biết thêm (không bắt buộc)</summary>${stp(l.x)}${sb(l.x,"🔊 Nghe phần này")}</details>`:""}<div class="box" id="qz"></div>`;TB=T.length;quiz()}
+let TB=0,pool=0,rtit="",tap=1;
+const tp=i=>+L[i].r.match(/Tập (\d)/)[1],bz=i=>{const m=L[i].r.match(/Bài (\d+)/);return m?+m[1]:100},cz=b=>b>99?10:[3,6,10,12,17,21,24,26,30,32].findIndex(x=>b<=x),ORD2=L.map((_,i)=>i).sort((x,y)=>tp(x)-tp(y)||bz(x)-bz(y)||x-y),nxt2=i=>{const n=ORD2[ORD2.indexOf(i)+1];return n!=null&&tp(n)==tp(i)?n:null};
+function rev(k){pool=ORD2.filter(i=>k<0||cz(bz(i))==k);rtit=k<0?"Ôn tập cuối năm":"Luyện tập chung · Bài tập cuối chương "+RM[k];view="rev";draw();scrollTo(0,0)}
+function revPage(){T=[];TB=0;$("#app").innerHTML=`<button class="btn s" onclick="go('list')">← Các bài học</button><h1>📝 ${rtit}</h1><div class="box goal">${lv==1?"Mức 1: 12 câu, số nhỏ, được thử lại và có gợi ý.":"Mức 2: 6 câu ôn tập, 2 lựa chọn, không chấm điểm."}</div><div class="box" id="qz"></div>`;more(lv==1?12:6)}
+function listHTML2(){const ix=ORD2.filter(i=>tp(i)==tap),rv=k=>k>9?"":`<button class="card" style="background:var(--card2)" onclick="rev(${k})"><span class="big">📝</span><h2 style="font-size:1.1rem">Luyện tập chung · Bài tập cuối chương ${RM[k]}</h2><div class="lead" style="font-size:.85rem">Ôn lại cả chương</div></button>`;let h=`<div class="row"><span class="tag ${lv==1?"t1":"t2"}">${lv==1?"Mức 1 · giảm nhẹ":"Mức 2 · không đánh giá"}</span><button class="btn s" onclick="go('home')">Đổi mức</button></div><h1>Chọn bài học</h1>${lv==1?'<p class="lead"><b>⭐ Cốt lõi</b>: nội dung nên học trước, gần với đời sống. <b>Mở rộng</b>: học khi em đã vững hoặc theo gợi ý của thầy cô (nhãn chỉ là gợi ý).</p>':""}<div class="row">${[1,2].map(t=>`<button class="btn ${t==tap?"p":""}" onclick="tap=${t};draw()">📘 Toán 9 · Tập ${t}</button>`).join("")}</div>`;let c=-1;for(const i of ix){const k=cz(bz(i));if(k!=c){if(c>=0)h+=rv(c)+"</div>";c=k;h+=`<h2>${k>9?"🧪 Hoạt động thực hành trải nghiệm":"Chương "+RM[k]+". "+CH[k]}</h2><div class="grid">`}const l=L[i];h+=`<button class="card" onclick="open_(${i})"><span class="big">${l.e}</span><h2 style="font-size:1.1rem">${l.n}</h2>${lv==1?(l.c?'<span class="tag t1">⭐ Cốt lõi</span>':'<span class="tag" style="background:var(--card2);color:var(--ink)">Mở rộng</span>'):""}<div class="lead" style="font-size:.85rem">${l.r.split(" · ").slice(-2).join(" · ")}</div>${lv==1?`<div>${st[i]?"⭐".repeat(st[i])+"☆".repeat(3-st[i]):"☆☆☆"}</div>`:""}</button>`}return h+rv(c)+(tap==2?`<button class="card" style="background:var(--card2)" onclick="rev(-1)"><span class="big">🎓</span><h2 style="font-size:1.1rem">Ôn tập cuối năm</h2><div class="lead" style="font-size:.85rem">Ôn lại cả hai tập</div></button>`:"")+"</div>"}
+const CH=['Phương trình và hệ hai phương trình bậc nhất hai ẩn','Phương trình và bất phương trình bậc nhất một ẩn','Căn bậc hai và căn bậc ba','Hệ thức lượng trong tam giác vuông','Đường tròn','Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn','Tần số và tần số tương đối','Xác suất của biến cố trong một số mô hình xác suất đơn giản','Đường tròn ngoại tiếp và đường tròn nội tiếp','Một số hình khối trong thực tiễn'],RM="I II III IV V VI VII VIII IX X".split(" "),bn=i=>{const m=L[i].r.match(/Bài (\d+)/);return m?+m[1]:100},cho=b=>[7,12,17,20,22,27,31,37,43].findIndex(x=>b<=x),ORD=L.map((_,i)=>i).sort((x,y)=>bn(x)-bn(y)||x-y),nxt=i=>{const n=ORD[ORD.indexOf(i)+1];return n!=null&&(bn(n)<=22)==(bn(i)<=22)?n:null};
+function listHTML(){const ix=ORD.filter(i=>(bn(i)<=22?1:2)==tap);let h=`<div class="row"><span class="tag ${lv==1?"t1":"t2"}">${lv==1?"Mức 1 · giảm nhẹ":"Mức 2 · không đánh giá"}</span><button class="btn s" onclick="go('home')">Đổi mức</button></div><h1>Chọn bài học</h1>${lv==1?'<p class="lead"><b>⭐ Cốt lõi</b>: nội dung nên học trước, gần với đời sống. <b>Mở rộng</b>: học khi em đã vững hoặc theo gợi ý của thầy cô (nhãn chỉ là gợi ý).</p>':""}<div class="row">${[1,2].map(t=>`<button class="btn ${t==tap?"p":""}" onclick="tap=${t};draw()">📘 Toán 9 · Tập ${t}</button>`).join("")}</div>`;let c=-1;for(const i of ix){const k=cho(bn(i));if(k!=c){if(c>=0)h+="</div>";c=k;h+=`<h2>Chương ${RM[k]}. ${CH[k]}</h2><div class="grid">`}const l=L[i];h+=`<button class="card" onclick="open_(${i})"><span class="big">${l.e}</span><h2 style="font-size:1.1rem">${l.n}</h2>${lv==1?(l.c?'<span class="tag t1">⭐ Cốt lõi</span>':'<span class="tag" style="background:var(--card2);color:var(--ink)">Mở rộng</span>'):""}<div class="lead" style="font-size:.85rem">${l.r.split(" · ").slice(-2).join(" · ")}</div>${lv==1?`<div>${st[i]?"⭐".repeat(st[i])+"☆".repeat(3-st[i]):"☆☆☆"}</div>`:""}</button>`}return h+"</div>"}
+let ex=0,Q=null,XQ=[];
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sh=a=>a.sort(()=>Math.random()-.5),fm=x=>String(x).replace("-","−"),f10=x=>(x/10).toFixed(1).replace(".",",");
+const mc=(q,c,w,h)=>{const o=sh([...new Set([c,...w].map(fm))].slice(0,3));return[q,o,o.indexOf(fm(c)),h]};
+const fd=x=>String(Math.round(x*100)/100).replace('.',','),P=a=>a[R(0,a.length-1)],yn=(t,y,h)=>mc(t,y?'Có':'Không',['Có','Không'],h),mixf=(...f)=>()=>f[R(0,f.length-1)]();
+const G={
+0:()=>{const a=R(0,8),b=R(0,8),s=a+b+(Math.random()<.5?0:R(1,3));return yn(`Cặp (${a}; ${b}) có là nghiệm của x + y = ${s} không?`,a+b==s,`${a} + ${b} = ${a+b}.`)},
+1:()=>{const x=R(2,9),y=R(1,x-1),w=Math.random()<.5;return mc(`Hệ x + y = ${x+y} và x − y = ${x-y}. Giá trị ${w?'x':'y'} là:`,w?x:y,[x+1,y+1,w?y:x],w?'Cộng hai phương trình rồi chia 2.':'Tìm x trước rồi tính y.')},
+2:()=>{const x=R(3,12),y=R(1,x-1),big=Math.random()<.5;return mc(`Tổng hai số là ${x+y}, hiệu là ${x-y}. Số ${big?'lớn':'bé'} là:`,big?x:y,[big?y:x,x+y,x-y],'Cộng hoặc trừ hai phương trình rồi chia 2.')},
+3:()=>{const x=R(1,9),a=R(2,5),b=R(1,9);return mc(`${a}x + ${b} = ${a*x+b}. Nghiệm x là:`,x,[x+1,x-1,a*x+b],`Chuyển vế rồi chia cho ${a}.`)},
+4:()=>{const a=R(1,6),b=a+R(1,5),c=R(1,5);return Math.random()<.5?mc(`Biết ${a} < ${b}. So sánh ${a*c} … ${b*c} (nhân với ${c})`,'<',['>','='],'Nhân với số dương, dấu không đổi.'):mc(`Biết ${a} < ${b}. So sánh ${fm(-a*c)} … ${fm(-b*c)} (nhân với −${c})`,'>',['<','='],'Nhân với số âm thì đổi chiều.')},
+5:()=>{const a=R(1,9),b=a+R(1,9);return mc(`Giải x + ${a} > ${b}. Kết quả là x lớn hơn:`,b-a,[b+a,a,b-a+1],`Chuyển ${a} sang vế phải.`)},
+6:()=>{const k=R(2,12);return mc(`√${k*k} bằng:`,k,[k*k,2*k,k+1],`${k} × ${k} = ${k*k}.`)},
+7:()=>{const a=R(2,6),b=R(2,6);return mc(`√(${a*a} × ${b*b}) bằng:`,a*b,[a*a+b*b,a+b,a*a*b*b],`√${a*a} × √${b*b} = ${a} × ${b}.`)},
+9:()=>{const k=R(-4,5),v=k**3;return mc(`∛(${fm(v)}) bằng:`,k,[-k,k+1,v],`Tìm số nhân ba lần được ${fm(v)}.`)},
+11:()=>{const T=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]],t=P(T);if(Math.random()<.5)return mc(`Tam giác vuông có hai cạnh góc vuông ${t[0]} và ${t[1]}. Cạnh huyền bằng:`,t[2],[t[0]+t[1],t[2]+1,t[2]*t[2]],'Dùng Pytago: cộng hai bình phương rồi lấy căn.');return mc(`Tam giác vuông có cạnh huyền ${t[2]} và một cạnh góc vuông ${t[0]}. Cạnh góc vuông còn lại bằng:`,t[1],[t[2]-t[0],t[1]+1,t[2]+t[0]],'Bình phương cạnh huyền trừ bình phương cạnh kia rồi lấy căn.')},
+12:()=>{const r=R(3,9),d=R(1,12);return mc(`R = ${r}, OM = ${d}. Điểm M nằm:`,d<r?'Trong đường tròn':d==r?'Trên đường tròn':'Ngoài đường tròn',['Trong đường tròn','Trên đường tròn','Ngoài đường tròn'],'So sánh OM với R.')},
+14:()=>{const r=R(1,10);if(Math.random()<.5)return mc(`Bán kính ${r} cm. Chu vi đường tròn (π ≈ 3,14) là:`,fd(6.28*r)+' cm',[fd(3.14*r)+' cm',fd(3.14*r*r)+' cm',fd(12.56*r)+' cm'],'Chu vi bằng 2 × 3,14 × bán kính.');return mc(`Bán kính ${r} cm. Diện tích hình tròn (π ≈ 3,14) là:`,fd(3.14*r*r)+' cm²',[fd(6.28*r)+' cm²',fd(3.14*r)+' cm²',fd(6.28*r*r)+' cm²'],'Diện tích bằng 3,14 × bán kính × bán kính.')},
+15:()=>{const r=R(3,9),d=R(1,12);return mc(`R = ${r}, khoảng cách từ tâm đến đường thẳng d = ${d}. Đường thẳng và đường tròn:`,d<r?'Cắt nhau':d==r?'Tiếp xúc':'Không giao nhau',['Cắt nhau','Tiếp xúc','Không giao nhau'],'So sánh d với R.')},
+16:()=>{const A1=R(4,9),r=R(1,A1-1),T=[['Tiếp xúc ngoài',A1+r],['Tiếp xúc trong',A1-r],['Cắt nhau',R(A1-r+1,A1+r-1)],['Không giao nhau',A1+r+R(1,3)]],t=P(T);return mc(`R = ${A1}, r = ${r}, d = ${t[1]}. Hai đường tròn:`,t[0],['Tiếp xúc ngoài','Tiếp xúc trong','Cắt nhau','Không giao nhau'],'So sánh d với R + r và R − r.')},
+19:()=>{const a=R(1,4),x=R(-4,4);return mc(`y = ${a==1?'':a}x². Khi x = ${fm(x)} thì y bằng:`,a*x*x,[a*x,-a*x*x,a*x*x+a],'Bình phương x rồi nhân hệ số.')},
+20:()=>{const k=R(2,9);return mc(`x² = ${k*k}. Nghiệm là:`,`${k} và −${k}`,[`${k}`,`${k*k}`,`−${k}`],`Có hai số có bình phương bằng ${k*k}.`)},
+21:()=>{const x=R(1,6),y=R(1,6),s=x+y,p=x*y,t=Math.random()<.5;return mc(`x² − ${s}x + ${p} = 0. ${t?'Tổng':'Tích'} hai nghiệm là:`,t?s:p,[t?p:s,s+p,-s],t?'Tổng bằng số đứng trước x, đổi dấu.':'Tích bằng số hạng tự do.')},
+23:()=>{const v=sh([2,3,4,5,6,7,8]).slice(0,3),n=v[0]+v[1]+v[2],t=R(0,2),N=['Cỡ 37','Cỡ 38','Cỡ 39'],s=`Cỡ giày 37: ${v[0]} đôi, cỡ 38: ${v[1]} đôi, cỡ 39: ${v[2]} đôi.`;if(t==0)return mc(s+' Có tất cả bao nhiêu đôi giày?',n,[n+1,n-1,n+2],'Cộng ba tần số.');if(t==1)return mc(s+' Cỡ nào có tần số lớn nhất?',N[v.indexOf(Math.max(...v))],N,'Chọn số đôi nhiều nhất.');return mc(s+' Cỡ nào có tần số bé nhất?',N[v.indexOf(Math.min(...v))],N,'Chọn số đôi ít nhất.')},
+24:()=>{const n=P([10,20,25,50]),k=R(1,n/2);return mc(`Lớp có ${n} bạn, ${k} bạn thích bóng đá. Tần số tương đối là:`,(k*100/n)+'%',[k+'%',(100-k*100/n)+'%',n+'%'],`Lấy ${k} chia ${n} rồi nhân 100%.`)},
+27:()=>{const r=R(1,6),b=R(1,6);return mc(`Hộp có ${r} bi đỏ và ${b} bi xanh. Xác suất lấy được bi đỏ là:`,`${r}/${r+b}`,[`${b}/${r+b}`,`${r}/${b}`,`1/${r+b}`],'Số bi đỏ chia tổng số bi.')},
+28:()=>{const k=R(10,80);return mc(`Cung bị chắn ${2*k}°. Góc nội tiếp bằng:`,k+'°',[2*k+'°',4*k+'°',(180-k)+'°'],'Góc nội tiếp bằng một nửa số đo cung bị chắn.')},
+30:()=>{const g=R(5,16)*10;return mc(`Tứ giác nội tiếp có một góc ${g}°. Góc đối là:`,(180-g)+'°',[g+'°',(360-g)+'°','90°'],'Hai góc đối cộng lại bằng 180°.')},
+31:()=>{const n=P([3,4,5,6,8,10,12]);return mc(`Mỗi góc của đa giác đều ${n} cạnh bằng:`,fd((n-2)*180/n)+'°',[fd((n-2)*90/n)+'°',fd(180/n)+'°',fd(360/n)+'°'],'Dùng (n − 2) × 180° chia n.')},
+32:()=>{const r=R(1,5),h=R(1,6);return mc(`Hình trụ có bán kính đáy ${r} cm, chiều cao ${h} cm. Thể tích (π ≈ 3,14) là:`,fd(3.14*r*r*h)+' cm³',[fd(6.28*r*h)+' cm³',fd(3.14*r*h)+' cm³',fd(3.14*r*r*h/3)+' cm³'],'Thể tích bằng 3,14 × R × R × h.')}
+};
+const mkx=()=>{const c=pool?pool[R(0,pool.length-1)]:cur;if(G[c])return G[c]();const q=L[c].q[R(0,L[c].q.length-1)],a=q[1][q[2]],o=sh([...q[1]]);return[q[0],o,o.indexOf(a),q[3]]};
+const mk1=()=>{const b=L[cur].q.slice(0,3),u=new Set(b.map(x=>x[0]));let t=0;if(!G[cur]){L[cur].q.slice(3,6).forEach(x=>{const o=sh([...x[1]]);b.push([x[0],o,o.indexOf(x[1][x[2]]),x[3]])});return b}while(b.length<6){const x=mkx();if(!u.has(x[0])||t++>25){u.add(x[0]);b.push(x)}}return b};let B1=[];
+function more(k){ex=k;XQ=Array.from({length:k},mkx);qi=0;sc=0;quiz()}
+function quiz(){const l=L[cur],n=ex||(lv==1?6:4),z=$("#qz");T.length=TB;
+if(qi>=n){let h;if(ex){h=`<h2>🌟 Em đã làm ${n} câu!</h2>`+(lv==1?`<p>Em đúng ngay ${sc}/${n} câu. Phần làm thêm không tính vào sao.</p>`:`<p>Em làm rất tốt, cố gắng đáng khen!</p>`)}else if(lv==1){const ok=sc>=n*2/3;const s3=Math.round(sc*3/n);if(s3>(st[cur]||0)){st[cur]=s3;save()}h=`<h2>${ok?"🎉 Em đã đạt!":"💪 Cố lên, mình học lại nhé"}</h2><div style="font-size:2.2rem">${"⭐".repeat(sc)+"☆".repeat(n-sc)}</div><p>Em đúng ngay ${sc}/${n} câu. ${ok?"Giỏi lắm!":"Em đọc lại bài rồi làm lại, cô thầy tin em làm được."}</p>`}else h=`<h2>🌟 Em đã hoàn thành!</h2><p>Em đã cố gắng rất tốt. Chúng ta cùng đi bài tiếp theo nhé.</p>`;
+return z.innerHTML=h+`<div class="row"><button class="btn" onclick="pool?more(10):(ex=0,qi=0,sc=0,quiz())">🔁 Làm lại bài</button><button class="btn" onclick="more(5)">➕ Thêm 5 câu</button><button class="btn" onclick="more(10)">➕ Thêm 10 câu</button>${!pool&&nxt2(cur)!=null?`<button class="btn p" onclick="open_(${nxt2(cur)})">Bài tiếp theo →</button>`:""}<button class="btn" onclick="go('list')">Danh sách bài</button></div>`}
+if(!ex&&lv==1&&!qi)B1=mk1();let q=ex?XQ[qi]:lv==1?B1[qi]:l.q[qi];if(lv==2&&q[1].length>2){const a=q[1][q[2]],w=sh(q[1].filter((_,k)=>k!=q[2]))[0],o=sh([a,w]);q=[q[0],o,o.indexOf(a),q[3]]}Q=q;first=true;
+z.innerHTML=`<h2>✏️ ${pool?"Ôn tập":ex?"Làm thêm":"Luyện tập"} · Câu ${qi+1}/${n}</h2>${!ex&&!qi?'<div class="row" style="margin-bottom:.5rem"><button class="btn s" onclick="more(5)">➕ Làm thêm 5 câu</button><button class="btn s" onclick="more(10)">➕ Làm thêm 10 câu</button></div>':""}<div class="bar"><b style="width:${100*qi/n}%"></b></div><p style="font-size:1.25rem;font-weight:600">${q[0]}</p>${sb(q[0]+". "+q[1].map((o,i)=>"Đáp án "+"ABCD"[i]+": "+o).join(". "))}<div class="opts">${q[1].map((o,i)=>`<button class="opt" onclick="pick(${i})">${"ABCD"[i]}. ${o}</button>`).join("")}</div>${lv==2?'<button class="btn s" onclick="hint()">💡 Xem gợi ý</button>':""}<div class="fb" id="fb" aria-live="polite"></div><div id="nx"></div>`;
+if($("#au").checked)say(TB)}
+function pick(j){const q=Q,o=document.querySelectorAll(".opt"),f=$("#fb");
+if(j==q[2]){o.forEach(b=>b.disabled=true);o[j].classList.add("ok");o[j].style.textDecoration="none";if(lv==1&&first)sc++;f.className="fb ok";f.textContent="✅ Đúng rồi! Em giỏi lắm!";$("#nx").innerHTML=`<button class="btn p" onclick="qi++;quiz()">Tiếp tục →</button>`}
+else{first=false;o[j].disabled=true;f.className="fb bad";f.textContent=(lv==1?"Chưa đúng, em thử lại nhé 💪 ":"Không sao, mình cùng thử lại nhé 💛 ")+"Gợi ý: "+q[3]}}
+const go=v=>{pool=0;view=v;draw();scrollTo(0,0)},setLv=n=>{lv=n;go("list")},open_=i=>{cur=i;tap=tp(i);qi=0;sc=0;ex=0;go("les")};
+$("#hm").onclick=()=>go("home");$("#hm").onkeydown=e=>{if(e.key=="Enter")go("home")};
+$("#fz").onclick=()=>document.documentElement.classList.toggle("big");
+$("#th").onclick=()=>{const d=document.documentElement,dk=matchMedia("(prefers-color-scheme:dark)").matches,cu=d.dataset.theme||(dk?"dark":"light");d.dataset.theme=cu=="dark"?"light":"dark"};
+$("#rt").onchange=e=>rate=+e.target.value;
+if(window.speechSynthesis)speechSynthesis.getVoices();
+const cc={v:'0',a:null,o:null,n:true};
+function ck(k){const c=cc,f=x=>Math.round(x*1e9)/1e9;
+if(/^\d$/.test(k)){c.v=c.n||c.v==='0'?k:c.v+k;c.n=false}
+else if(k===','){if(c.n){c.v='0.';c.n=false}else if(!c.v.includes('.'))c.v+='.'}
+else if(k==='C'){c.v='0';c.a=null;c.o=null;c.n=true}
+else if(k==='⌫'){c.v=c.n||c.v.length<2?'0':c.v.slice(0,-1);if(c.v==='-')c.v='0'}
+else if(k==='±'){c.v=c.v==='0'||c.v==='Lỗi'?c.v:c.v[0]==='-'?c.v.slice(1):'-'+c.v}
+else if(k==='√'){const x=+c.v;c.v=isNaN(x)||x<0?'Lỗi':String(f(Math.sqrt(x)));c.n=true}
+else if(k==='x²'){const x=+c.v;c.v=isNaN(x)?'Lỗi':String(f(x*x));c.n=true}
+else if(k==='🔊'){T.push('Kết quả là '+$('#cd').textContent);say(T.length-1)}
+else{if(c.o&&!c.n||k==='='&&c.o){const b=+c.v,a=c.a,r=c.o==='+'?a+b:c.o==='−'?a-b:c.o==='×'?a*b:b===0?NaN:a/b;c.v=isNaN(r)?'Lỗi':String(f(r))}
+if(k==='='){c.a=null;c.o=null}else{c.a=+c.v;c.o=k}c.n=true}
+$('#cd').textContent=c.v.replace('-','−').replace('.',',')}
+const cd=document.createElement('div');cd.id='calc';cd.hidden=true;cd.setAttribute('role','dialog');cd.setAttribute('aria-label','Máy tính');
+cd.innerHTML='<div id="cd" aria-live="polite">0</div><div id="ck">'+['C','⌫','√','÷','7','8','9','×','4','5','6','−','1','2','3','+','±','0',',','=','x²','🔊'].map(k=>`<button data-k="${k}"${k==='🔊'?' style="grid-column:span 3" aria-label="Đọc kết quả"':''}>${k==='🔊'?'🔊 Đọc kết quả':k}</button>`).join('')+'</div>';
+document.body.appendChild(cd);
+cd.onclick=e=>{const k=e.target.closest('button');if(k)ck(k.dataset.k)};
+$('#cb').onclick=()=>{cd.hidden=!cd.hidden};
+draw();
+</script>
+</body>
+</html>
