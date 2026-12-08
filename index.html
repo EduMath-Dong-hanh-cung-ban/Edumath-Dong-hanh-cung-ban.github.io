@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduMath – Đồng hành cùng bạn</title>
+<meta name="description" content="EduMath – Đồng hành cùng bạn: website học tập cho học sinh lớp 6, 7, 8, 9 (Toán, Lịch sử và Địa lí).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbfcff; --line:#d6e5f6; --ink:#1d3a8f; --ink-d:#142a6b; --text:#26304a; --muted:#66708a;
+  --margin:#e5484d; --hl:#ffe066; --band:#e9f1ff;
+  --c6:#1fa56f; --c7:#2f6fed; --c8:#f08c00; --c9:#d6336c;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--text);line-height:1.6;background:var(--paper);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+.grid-bg{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 0 calc(100% - 1px),var(--line) 0),linear-gradient(0deg,transparent 0 calc(100% - 1px),var(--line) 0);background-size:30px 30px}
+.wrap{width:min(1160px,100% - 2rem);margin-inline:auto;position:relative;z-index:1}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:clamp(2.2rem,6vw,4.5rem) 0 clamp(3rem,7vw,5rem)}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:2.2rem;justify-items:center;text-align:center}
+.badge{display:inline-block;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:999px;padding:.25rem .95rem;font-weight:600;font-size:.9rem;box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg);margin-bottom:1.3rem}
+.logo{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--ink);font-size:clamp(2.9rem,8.8vw,6.2rem);line-height:.98;letter-spacing:-.02em}
+.logo .hl{position:relative;display:inline-block;padding:0 .08em;margin-left:-.08em}
+.logo .hl svg{position:absolute;left:0;bottom:-.28em;width:100%;height:.3em;overflow:visible}
+.lead{margin:1.5rem auto 0;max-width:32rem;font-size:1.18rem;color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:1.8rem}
+.jump a{--c:var(--ink);text-decoration:none;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.15rem;color:#fff;background:var(--c);border-radius:999px;padding:.35rem 1.35rem;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 68%,#000);transition:transform .15s,box-shadow .15s}
+.jump a:hover,.jump a:focus-visible{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 68%,#000)}
+.jump a:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+
+.board{position:relative;width:100%;max-width:430px;height:260px;text-align:left}
+.note{position:absolute;padding:1.05rem 1.3rem;border-radius:6px;font-family:"Baloo 2",sans-serif;font-weight:700;color:var(--text);box-shadow:0 14px 22px -10px rgba(30,40,90,.4);animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:56px;height:20px;margin-left:-28px;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.08);transform:rotate(-3deg)}
+.n1{background:#fff3a8;top:10px;left:0;transform:rotate(-5deg);font-size:1.6rem;animation-delay:.05s}
+.n2{background:#ffd3e0;top:76px;right:0;transform:rotate(4deg);font-size:2.1rem;animation-delay:.2s}
+.n3{background:#cfe3ff;bottom:44px;left:10%;transform:rotate(3deg);font-size:1.3rem;animation-delay:.35s;max-width:13rem}
+.n4{background:#cff3df;bottom:0;right:4%;transform:rotate(-4deg);font-size:1.35rem;animation-delay:.5s}
+.pencil{position:absolute;right:28%;top:-10px;width:115px;transform:rotate(28deg);animation:drop .7s .6s both}
+@keyframes drop{from{opacity:0;translate:0 -30px}to{opacity:1;translate:0 0}}
+
+/* nét vẽ tay trang trí */
+.doodle{position:absolute;pointer-events:none;z-index:0}
+.d1{top:14%;left:8%;width:46px;animation:spin 14s linear infinite}
+.d2{bottom:12%;left:3%;width:70px;transform:rotate(-12deg)}
+.d3{top:16%;right:7%;width:54px;transform:rotate(14deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* viền răng cưa như xé giấy */
+.tear{height:16px;background:linear-gradient(135deg,var(--band) 25%,transparent 25%) -16px 0,linear-gradient(225deg,var(--band) 25%,transparent 25%) -16px 0;background-size:32px 32px;margin-top:-1px}
+
+/* ---------- LỚP HỌC ---------- */
+main{flex:1;background:var(--band);background-image:radial-gradient(circle at 1px 1px,#c5d8f5 1.5px,transparent 0);background-size:22px 22px;padding:1.5rem 0 4.5rem;margin-top:-16px;position:relative}
+.sec-head{text-align:center;margin:0 auto 2.6rem;max-width:36rem}
+.section-title{font-family:"Baloo 2",sans-serif;font-weight:800;color:var(--ink);font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.1}
+.sec-head p{color:var(--muted);margin-top:.5rem}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;align-items:stretch}
+.grade{--c:var(--ink);position:relative;scroll-margin-top:1.5rem;background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 0 0 2.5px color-mix(in srgb,var(--c) 90%,#000),0 8px 0 color-mix(in srgb,var(--c) 80%,#000),0 20px 26px -12px rgba(20,40,110,.4);transition:transform .2s,box-shadow .2s}
+.grade:hover{transform:translateY(-7px) rotate(-.6deg);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--c) 90%,#000),0 15px 0 color-mix(in srgb,var(--c) 80%,#000),0 30px 32px -14px rgba(20,40,110,.45)}
+.grade[data-g="6"]{--c:var(--c6)}.grade[data-g="7"]{--c:var(--c7)}.grade[data-g="8"]{--c:var(--c8)}.grade[data-g="9"]{--c:var(--c9)}
+/* bìa vở */
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:1.6rem 1rem 2.1rem;color:#fff;
+  background:
+    radial-gradient(circle at 88% 14%,rgba(255,255,255,.24) 0 34px,transparent 35px),
+    radial-gradient(circle at 8% 92%,rgba(255,255,255,.16) 0 26px,transparent 27px),
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.22) 1.5px,transparent 0) 0 0/14px 14px,
+    linear-gradient(165deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 80%,#000))}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:radial-gradient(circle at 10px -2px,transparent 9px,#fff 10px) 0 0/20px 14px repeat-x}
+.sticker{position:relative;background:#fff;border-radius:16px;padding:.35rem 1.9rem .9rem;text-align:center;transform:rotate(-3deg);box-shadow:0 6px 0 rgba(0,0,0,.2);transition:transform .25s}
+.grade:hover .sticker{transform:rotate(2deg) scale(1.05)}
+.sticker i{display:block;font-style:normal;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.05rem;color:var(--muted);line-height:1.2}
+.sticker b{display:block;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:4.4rem;line-height:.85;color:var(--c)}
+.sticker::after{content:"";position:absolute;left:14px;right:14px;bottom:9px;height:4px;border-top:2px dashed color-mix(in srgb,var(--c) 40%,#fff);border-bottom:2px dashed color-mix(in srgb,var(--c) 40%,#fff)}
+.tab small{padding:.15rem .9rem;border-radius:999px;background:rgba(255,255,255,.25);font-size:.85rem;font-weight:600;font-family:"Be Vietnam Pro",sans-serif}
+
+/* trang giấy kẻ dòng + danh sách môn */
+.subjects{position:relative;z-index:1;list-style:none;padding:1rem 1rem 1.6rem;display:grid;gap:.85rem;flex:1;align-content:start;min-height:200px;
+  background:repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,var(--c) 14%,#fff) 31px 32px)}
+.subjects a{display:flex;align-items:center;gap:.8rem;padding:.7rem .75rem;border-radius:16px;border:2px solid color-mix(in srgb,var(--c) 30%,#fff);
+  color:var(--text);text-decoration:none;font-weight:600;background:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 30%,#fff);transition:transform .15s,box-shadow .15s,border-color .15s}
+.subjects a:hover,.subjects a:focus-visible{transform:translateY(-3px);border-color:var(--c);box-shadow:0 7px 0 var(--c)}
+.subjects a:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+.nm{display:block;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1.1rem;line-height:1.2;color:var(--text)}
+.ico{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:14px;font-size:1.6rem;background:color-mix(in srgb,var(--c) 16%,#fff)}
+.subjects em{display:block;font-style:normal;font-weight:400;font-size:.82rem;color:var(--muted);line-height:1.3;margin-top:.1rem}
+.go{margin-left:auto;flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:700;font-size:1.25rem;line-height:1;padding-bottom:2px;transition:background .15s,color .15s}
+.subjects a:hover .go,.subjects a:focus-visible .go{background:var(--c);color:#fff}
+.empty{display:grid;place-items:center;text-align:center;gap:.3rem;padding:1.5rem .9rem;border:2.5px dashed color-mix(in srgb,var(--c) 50%,#fff);border-radius:16px;background:#fff;color:var(--muted);font-size:.92rem}
+.empty strong{color:var(--c);font-family:"Baloo 2",sans-serif;font-size:1.25rem}
+.empty .ico{width:58px;height:58px;font-size:2rem;border-radius:50%}
+
+@media (max-width:1040px){.grades{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grades{grid-template-columns:1fr}}
+
+/* ---------- CHÂN TRANG ---------- */
+footer{position:relative;background-color:var(--paper);background-image:linear-gradient(90deg,transparent 0 calc(100% - 1px),var(--line) 0),linear-gradient(0deg,transparent 0 calc(100% - 1px),var(--line) 0);background-size:30px 30px;border-top:2px solid var(--line);padding:2rem 0 1.8rem;text-align:center}
+.icons{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-bottom:1.3rem}
+.icons span{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;font-size:1.6rem;background:#fff;border:2px solid var(--line);transition:transform .2s,border-color .2s}
+.icons span:hover{transform:translateY(-5px);border-color:var(--ink)}
+footer strong{display:block;font-family:"Baloo 2",sans-serif;font-size:1.5rem;color:var(--ink)}
+footer small{display:block;font-size:.92rem;color:var(--muted)}
+
+@media (max-width:820px){.d1,.d3{display:none}}
+@media (min-width:821px){
+  .board{max-width:780px;height:190px}
+  .n1{top:18px;left:2%}
+  .n2{top:70px;left:27%;right:auto}
+  .n3{top:14px;bottom:auto;left:auto;right:23%}
+  .n4{top:78px;bottom:auto;right:2%}
+  .pencil{width:150px;right:auto;left:49%;top:96px;transform:rotate(-12deg)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero grid-bg">
+  <svg class="doodle d1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 13 14 1-11 9 4 14-12-8-12 8 4-14L1 16l14-1z" fill="#ffe066" stroke="#26304a" stroke-width="2" stroke-linejoin="round"/></svg>
+  <svg class="doodle d2" viewBox="0 0 70 60" aria-hidden="true"><path d="M6 54L35 6l29 48z" fill="none" stroke="#2f6fed" stroke-width="4" stroke-linejoin="round" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+  <svg class="doodle d3" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="20" fill="none" stroke="#d6336c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <div>
+      <span class="badge">Lớp 6 · 7 · 8 · 9</span>
+      <h1 class="logo">EduMath <span class="hl">Đồng hành cùng bạn<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 Q 14 0 26 7 T 50 7 T 74 7 T 98 7 T 122 7 T 146 7 T 170 7 T 198 7" fill="none" stroke="#e5484d" stroke-width="3.5" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">Chọn lớp của bạn, rồi chọn môn học để bắt đầu ôn bài thật vui nhé.</p>
+      <nav class="jump" id="jump" aria-label="Chọn nhanh lớp"></nav>
+    </div>
+    <div class="board" aria-hidden="true">
+      <div class="note n1">a² + b² = c²</div>
+      <div class="note n2">π ≈ 3,14</div>
+      <div class="note n3">Học một chút mỗi ngày!</div>
+      <div class="note n4">1 + 1 = 2 ✓</div>
+      <svg class="pencil" viewBox="0 0 160 24"><rect x="0" y="2" width="22" height="20" rx="4" fill="#f4a6b8"/><rect x="22" y="2" width="12" height="20" fill="#b8c2d6"/><rect x="34" y="2" width="84" height="20" fill="#ffd43b"/><rect x="34" y="8" width="84" height="3" fill="#f0b400"/><path d="M118 2 L152 12 L118 22Z" fill="#f3d9b1"/><path d="M144 9.2 L152 12 L144 14.8Z" fill="#26304a"/></svg>
+    </div>
+  </div>
+</header>
+<div class="tear" aria-hidden="true"></div>
+
+<main>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="section-title">Bạn học lớp mấy?</h2>
+      <p>Bấm vào môn học để mở bài của lớp mình.</p>
+    </div>
+    <div class="grades" id="grades"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="icons" aria-hidden="true"><span>✏️</span><span>📚</span><span>📐</span><span>🌍</span><span>🏛️</span><span>🧮</span><span>💡</span><span>🎒</span><span>🔬</span><span>⭐</span><span>🖍️</span><span>🎓</span></div>
+    <strong>EduMath – Đồng hành cùng bạn</strong>
+    <small>© <span id="year"></span> · Học một chút mỗi ngày, giỏi dần lên mỗi ngày.</small>
+  </div>
+</footer>
+
+<script>
+/*
+  ===== CÁCH THÊM MÔN HỌC MỚI =====
+  Thêm một dòng vào "subjects" của lớp tương ứng:
+    { name: "Tên môn", icon: "📐", note: "Ghi chú nhỏ (có thể bỏ)", href: "đường-dẫn/index.html" }
+  Ví dụ lớp 8 có Toán: subjects: [ { name: "Toán", icon: "📐", href: "lop8/toan/index.html" } ]
+*/
+const grades = [
+  { grade: 6, subjects: [
+    { name: "Toán", icon: "📐", href: "toan6.html" }
+  ]},
+  { grade: 7, subjects: [
+    { name: "Toán", icon: "📐", href: "toan7.html" },
+    { name: "Lịch sử và Địa lí", icon: "🏛️", note: "Phân môn Lịch sử", href: "lichsu7.html" }
+  ]},
+  { grade: 8, subjects: [] },
+  { grade: 9, subjects: [
+    { name: "Toán", icon: "📐", href: "toan9.html" }
+  ]}
+];
+
+const colors = {6:"var(--c6)",7:"var(--c7)",8:"var(--c8)",9:"var(--c9)"};
+const root = document.getElementById("grades"), jump = document.getElementById("jump");
+
+grades.forEach(g => {
+  const a = document.createElement("a");
+  a.href = "#lop" + g.grade; a.textContent = "Lớp " + g.grade;
+  a.style.setProperty("--c", colors[g.grade]);
+  jump.appendChild(a);
+
+  const card = document.createElement("section");
+  card.className = "grade"; card.id = "lop" + g.grade; card.dataset.g = g.grade;
+  const n = g.subjects.length;
+  card.setAttribute("aria-label", "Lớp " + g.grade);
+  card.innerHTML = '<div class="tab"><div class="sticker"><i>Lớp</i><b>' + g.grade + '</b></div><small>' +
+    (n ? n + " môn học" : "Đang chuẩn bị") + '</small></div>';
+
+  if (n) {
+    const ul = document.createElement("ul"); ul.className = "subjects";
+    g.subjects.forEach(s => {
+      const li = document.createElement("li"), a = document.createElement("a");
+      a.href = s.href;
+      a.innerHTML = '<span class="ico"></span><span><span class="nm"></span><em></em></span><span class="go" aria-hidden="true">›</span>';
+      a.querySelector(".ico").textContent = s.icon || "📘";
+      a.querySelector(".nm").textContent = s.name;
+      const em = a.querySelector("em");
+      if (s.note) em.textContent = s.note; else em.remove();
+      li.appendChild(a); ul.appendChild(li);
+    });
+    card.appendChild(ul);
+  } else {
+    const d = document.createElement("div"); d.className = "subjects";
+    d.innerHTML = '<div class="empty"><span class="ico">🌱</span><strong>Sắp có rồi!</strong>Các môn của lớp này sẽ sớm được cập nhật.</div>';
+    card.appendChild(d);
+  }
+  root.appendChild(card);
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
